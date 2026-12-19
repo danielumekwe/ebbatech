@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BLOG_URL } from "@/lib/rebuild/blog";
 import { COMPANY_NAME, TAGLINE } from "@/lib/rebuild/site";
 
 export default function Footer() {
@@ -15,6 +16,7 @@ export default function Footer() {
           <Link href="/#catalogue">Catalogue</Link>
           <Link href="/about/">About Ebbatech</Link>
           <Link href="/projects/">Projects</Link>
+          <a href={BLOG_URL}>Blog</a>
           <Link href="/#enquiry">Enquiries</Link>
         </nav>
         <a href="https://ebbatech.com.ng/" className="footer-ext">

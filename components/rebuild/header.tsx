@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SiteImage from "./site-image";
+import { BLOG_URL } from "@/lib/rebuild/blog";
 
 const NAV = [
   { label: "Catalogue", href: "/#catalogue" },
@@ -43,6 +44,9 @@ export default function Header({ quoteHref = "/#enquiry" }: { quoteHref?: string
               {l.label}
             </Link>
           ))}
+          <a href={BLOG_URL} onClick={() => setOpen(false)}>
+            Blog
+          </a>
           <Link href={quoteHref} className="btn btn-dark" onClick={() => setOpen(false)}>
             Request a Quote
           </Link>
