@@ -21,6 +21,11 @@ export default function Footer() {
           ebbatech.com.ng
         </a>
       </div>
+      <nav className="wrap footer-legal" aria-label="Legal">
+        <Link href="/privacy/">Privacy Policy</Link>
+        <Link href="/terms/">Terms of Service</Link>
+        <Link href="/cookies/">Cookie Policy</Link>
+      </nav>
     </footer>
   );
 }

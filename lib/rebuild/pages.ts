@@ -3,6 +3,9 @@ import locationsJson from "@/content/rebuild/locations.json";
 import aboutJson from "@/content/rebuild/about.json";
 import projectsJson from "@/content/rebuild/projects.json";
 import homeJson from "@/content/rebuild/home.json";
+import privacyJson from "@/content/rebuild/privacy.json";
+import termsJson from "@/content/rebuild/terms.json";
+import cookiesJson from "@/content/rebuild/cookies.json";
 
 export type Img = { src: string; alt: string; caption?: string };
 export type Link = { label: string; href: string };
@@ -65,6 +68,13 @@ export type Projects = {
   planTitle: string; planText: string; related: Link[];
 };
 
+export type Legal = {
+  path: string; title: string; description: string; h1: string; lastUpdated: string; intro: string;
+  sections: { heading: string; body: string }[];
+};
+
+export const legalPages = { privacy: privacyJson, terms: termsJson, cookies: cookiesJson } as Record<"privacy" | "terms" | "cookies", Legal>;
+
 export const solutions = solutionsJson as Solution[];
 export const locations = locationsJson as Location[];
 export const about = aboutJson as About;
@@ -76,11 +86,12 @@ export const locationBySlug = (slug: string) => locations.find((l) => l.slug ===
 
 export const HOME_META = homeJson.seo;
 
-/** All 33 URLs, in sitemap order. */
+/** All URLs, in sitemap order: the 33 original pages, then the three legal pages. */
 export const allPaths = (): string[] => [
   "/",
   about.path,
   projects.path,
   ...solutions.map((s) => s.path),
   ...locations.map((l) => l.path),
+  ...Object.values(legalPages).map((l) => l.path),
 ];

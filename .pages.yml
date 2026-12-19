@@ -1765,6 +1765,241 @@
           ]
         }
       ]
+    },
+    {
+      "name": "legal",
+      "label": "Legal pages",
+      "type": "group",
+      "items": [
+        {
+          "name": "privacy",
+          "label": "Privacy Policy",
+          "type": "file",
+          "format": "json",
+          "path": "content/rebuild/privacy.json",
+          "operations": {
+            "create": false,
+            "delete": false
+          },
+          "fields": [
+            {
+              "name": "path",
+              "label": "Page address",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is the page address."
+            },
+            {
+              "name": "title",
+              "label": "Page title (browser tab and Google)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Page description (Google)",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "h1",
+              "label": "Main heading (H1)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "lastUpdated",
+              "label": "Last Updated",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "sections",
+              "label": "Sections",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Body",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{heading}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "terms",
+          "label": "Terms of Service",
+          "type": "file",
+          "format": "json",
+          "path": "content/rebuild/terms.json",
+          "operations": {
+            "create": false,
+            "delete": false
+          },
+          "fields": [
+            {
+              "name": "path",
+              "label": "Page address",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is the page address."
+            },
+            {
+              "name": "title",
+              "label": "Page title (browser tab and Google)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Page description (Google)",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "h1",
+              "label": "Main heading (H1)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "lastUpdated",
+              "label": "Last Updated",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "sections",
+              "label": "Sections",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Body",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{heading}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "label": "Cookie Policy",
+          "type": "file",
+          "format": "json",
+          "path": "content/rebuild/cookies.json",
+          "operations": {
+            "create": false,
+            "delete": false
+          },
+          "fields": [
+            {
+              "name": "path",
+              "label": "Page address",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is the page address."
+            },
+            {
+              "name": "title",
+              "label": "Page title (browser tab and Google)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Page description (Google)",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "h1",
+              "label": "Main heading (H1)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "lastUpdated",
+              "label": "Last Updated",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "sections",
+              "label": "Sections",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "body",
+                  "label": "Body",
+                  "type": "text",
+                  "required": true
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{heading}"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "settings": {

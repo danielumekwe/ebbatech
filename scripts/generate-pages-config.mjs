@@ -24,7 +24,7 @@ const NO_TOUCH = {
   name: "Do not change. Used by the form.",
   h1Accent: "Must be the last words of the main heading, exactly as written there.",
 };
-const SUMMARY_KEYS = ["h1", "title", "label", "h3", "h4", "name", "q", "caption", "src", "id", "text"];
+const SUMMARY_KEYS = ["heading", "h1", "title", "label", "h3", "h4", "name", "q", "caption", "src", "id", "text"];
 const HREF = { regex: "^(/|#|mailto:|tel:|https://)", message: "Use a page on this site (starting with / or #), a mailto: or tel: link, or a full https:// address." };
 
 const human = (key) =>
@@ -103,6 +103,14 @@ const config = {
         entry("locations", "Location pages (15)", "locations", read("locations")),
         entry("about", "About page", "about", read("about")),
         entry("projects", "Projects page", "projects", read("projects")),
+      ],
+    },
+    {
+      name: "legal", label: "Legal pages", type: "group",
+      items: [
+        entry("privacy", "Privacy Policy", "privacy", read("privacy")),
+        entry("terms", "Terms of Service", "terms", read("terms")),
+        entry("cookies", "Cookie Policy", "cookies", read("cookies")),
       ],
     },
   ],

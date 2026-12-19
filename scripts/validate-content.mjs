@@ -92,7 +92,7 @@ for (const entry of entries) {
 if (errors.length) fail();
 
 // ---------------------------------------------------------------- site rules
-const { home, solutions, locations, about, projects } = content;
+const { home, solutions, locations, about, projects, privacy, terms, cookies } = content;
 
 const SOLUTION_SLUGS = ["shelving-in-nigeria", "medium-duty-shelving", "slotted-angle-racks", "supermarket-shelving", "gondola-shelving", "mobile-archive-shelving", "warehouse-racking", "heavy-duty-pallet-racking", "cantilever-racking", "warehouse-mezzanine", "industrial-cabinets", "plastic-storage-bins", "warehouse-layout-design", "custom-steel-fabrication", "rack-installation"];
 const LOCATION_SLUGS = ["lagos", "ogun", "abuja", "port-harcourt", "kano", "ibadan", "onitsha-nnewi", "aba", "benin-city", "warri", "uyo", "enugu", "kaduna", "sokoto", "ilorin"];
@@ -108,6 +108,9 @@ locations.forEach((l, i) => {
 });
 if (about.path !== "/about/") errors.push("About page: page address must stay /about/.");
 if (projects.path !== "/projects/") errors.push("Projects page: page address must stay /projects/.");
+for (const [page, label, expected] of [[privacy, "Privacy Policy", "/privacy/"], [terms, "Terms of Service", "/terms/"], [cookies, "Cookie Policy", "/cookies/"]]) {
+  if (page.path !== expected) errors.push(`${label}: page address must stay ${expected}.`);
+}
 
 // The homepage heading is split around its highlighted words.
 if (!home.hero.h1.endsWith(home.hero.h1Accent)) errors.push("Homepage: the highlighted words must be the last words of the main heading, exactly as written.");
@@ -123,7 +126,7 @@ for (const interest of needed) {
 if (home.enquiry.options[0] !== "Choose an option") errors.push('Homepage > Enquiry form: the first service choice must stay "Choose an option".');
 
 // Links: internal links must point to one of the 33 pages (and a real section on it).
-const paths = new Set(["/", about.path, projects.path, ...solutions.map((s) => s.path), ...locations.map((l) => l.path)]);
+const paths = new Set(["/", about.path, projects.path, privacy.path, terms.path, cookies.path, ...solutions.map((s) => s.path), ...locations.map((l) => l.path)]);
 const homeIds = new Set(["top", "main", "catalogue", "solution-pages", "finder", "services", "coverage", "locations", "enquiry"]);
 const pageIds = (p) => {
   if (p === "/") return homeIds;

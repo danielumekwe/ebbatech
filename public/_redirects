@@ -32,6 +32,9 @@
 /locations/kaduna /locations/kaduna/ 301
 /locations/sokoto /locations/sokoto/ 301
 /locations/ilorin /locations/ilorin/ 301
+/privacy /privacy/ 301
+/terms /terms/ 301
+/cookies /cookies/ 301
 
 # Routes of the previous site.
 /services /#services 301
