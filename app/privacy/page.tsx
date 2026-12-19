@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-import LegalPage from "@/components/legal-page";
-import content from "@/content/pages/privacy.json";
-import { pageMetadata } from "@/lib/seo";
+import LegalTemplate from "@/components/rebuild/legal-template";
+import { legalPages } from "@/lib/rebuild/pages";
+import { pageMetadata } from "@/lib/rebuild/seo";
 
-export const metadata: Metadata = pageMetadata("privacy");
+const page = legalPages.privacy;
 
-export default function PrivacyPage() {
-  return <LegalPage {...content} />;
+export const metadata = pageMetadata(page.path, page.title, page.description);
+
+export default function Page() {
+  return <LegalTemplate page={page} />;
 }

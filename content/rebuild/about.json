@@ -1,0 +1,58 @@
+{
+  "path": "/about/",
+  "title": "About Ebbatech Nigeria | Racking, Shelving and Installation",
+  "description": "Learn how Ebbatech Nigeria plans, manufactures, supplies and installs racking, shelving and mobile archive storage from its Lagos base.",
+  "h1": "About Ebbatech Nigeria",
+  "intro": "We design, manufacture, supply and service steel racking, shelving and mobile archive systems. Based in Ikeja, Lagos, Ebbatech works with businesses and institutions across Nigeria.",
+  "cta": "Request a Free Quotation",
+  "heroImage": {
+    "src": "/assets/installation.webp",
+    "alt": "Ebbatech warehouse racking installation with orange horizontal beams",
+    "caption": "Ebbatech rack installation"
+  },
+  "supportTitle": "How Ebbatech supports your project",
+  "supportIntro": "Our aim is to help customers use their space well, keep stock accessible and plan for changes in their operations.",
+  "support": [
+    {
+      "title": "Consulting and facility review",
+      "text": "We review the existing facility, what needs to be stored and how people and materials move through the site. The review informs layout and system recommendations.",
+      "link": {
+        "label": "Warehouse CAD layout design",
+        "href": "/warehouse-layout-design/"
+      }
+    },
+    {
+      "title": "Manufacturing and supply",
+      "text": "We supply pallet racking, retail shelving and archive systems. We also manufacture steel cabinets, stillages and storage frames to agreed specifications.",
+      "link": {
+        "label": "Browse products and services",
+        "href": "/#solution-pages"
+      }
+    },
+    {
+      "title": "Installation and relocation",
+      "text": "Our team coordinates delivery, installation and ongoing support. For existing sites we can assess rack dismantling, relocation and reconfiguration.",
+      "link": {
+        "label": "Rack installation and relocation",
+        "href": "/rack-installation/"
+      }
+    }
+  ],
+  "whoTitle": "Who we work with",
+  "who": "Our storage systems serve retailers, logistics operators, banks, libraries, government agencies, data centres and oil and gas teams. We plan around the stock, site access and day-to-day work at each facility.",
+  "planTitle": "Plan your project",
+  "plan": [
+    {
+      "label": "View Ebbatech projects",
+      "href": "/projects/"
+    },
+    {
+      "label": "Find your service area",
+      "href": "/#locations"
+    },
+    {
+      "label": "Email Ebbatech sales",
+      "href": "mailto:sales@ebbatech.com.ng"
+    }
+  ]
+}
