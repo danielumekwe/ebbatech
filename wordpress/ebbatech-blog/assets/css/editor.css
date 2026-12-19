@@ -1,0 +1,7 @@
+@font-face{font-family:"Poppins";font-weight:600;src:url("../fonts/poppins-600.woff2") format("woff2")}
+@font-face{font-family:"Raleway";font-weight:400;src:url("../fonts/raleway-400.woff2") format("woff2")}
+body{font-family:"Raleway",sans-serif;color:#43534a;font-size:18px;line-height:1.7}
+h1,h2,h3,h4{font-family:"Poppins",sans-serif;color:#16372a;font-weight:600}
+a{color:#1a4331}
+blockquote{border-left:4px solid #ee6e4c;padding-left:24px;font-family:"Poppins",sans-serif}
+.wp-block-button__link{background:#ee6e4c;border-radius:999px;color:#fff}
