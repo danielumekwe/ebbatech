@@ -5,7 +5,6 @@
     "title": "Shelving in Nigeria | Ebbatech Nigeria",
     "description": "Compare medium-duty, slotted angle, gondola and archive shelving with Ebbatech Nigeria. Get a quote based on what you store and how you access it.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Shelving in Nigeria for shops, stockrooms and workshops",
     "intro": "Comparing shelving systems or storage racks in Nigeria? Start with the goods you store, who needs access and how much room you have. Ebbatech can help plan a shop fit-out, stockroom upgrade or dedicated archive.",
     "cta": "Get a Shelving Quote",
@@ -35,7 +34,6 @@
       "Item sizes, weights and quantities",
       "Who uses the shelves and how often"
     ],
-    "showCall": true,
     "gallery": [
       {
         "src": "/assets/white-metal-shelving.webp",
@@ -95,7 +93,6 @@
     "title": "Medium duty shelving | Ebbatech Nigeria",
     "description": "Explore industrial shelving in Nigeria for cartons, tools and spare parts. Ask Ebbatech about shelf sizes, layouts and installation.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Medium duty shelving for stock picked by hand",
     "intro": "Keep hand-picked inventory visible and easy to reach. Medium-duty steel shelving works well for boxed stock, spares and workshop supplies when shelf sizes are matched to the items.",
     "cta": "Get a Shelving Quote",
@@ -125,7 +122,6 @@
       "Largest cartons and heaviest expected shelf load",
       "Preferred shelf levels and project location"
     ],
-    "showCall": true,
     "gallery": [
       {
         "src": "/assets/medium-duty-stockroom.webp",
@@ -185,7 +181,6 @@
     "title": "Slotted angle racks in Nigeria | Ebbatech Nigeria",
     "description": "Get a quote for bolted slotted angle racks for workshops, offices, archives and stockrooms. Share your dimensions and shelf requirements.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Slotted angle racks in Nigeria",
     "intro": "Organise smaller stock, files and supplies with bolted steel shelving. The slots in the angle uprights provide fixing points so shelf spacing can be planned around the items.",
     "cta": "Get a Slotted Rack Quote",
@@ -215,7 +210,6 @@
       "Number of bays and preferred shelf spacing",
       "Dimensions and weights of the stored items"
     ],
-    "showCall": true,
     "gallery": [
       {
         "src": "/assets/white-metal-shelving.webp",
@@ -261,7 +255,6 @@
     "title": "Supermarket shelves in Nigeria | Ebbatech Nigeria",
     "description": "Plan supermarket shelves, wall bays, aisle fixtures and end displays with Ebbatech Nigeria. Share your shop plan for a fit-out quote.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Supermarket shelves in Nigeria",
     "intro": "Plan shelving for the whole shop, from the entrance to the checkout. Ebbatech can help you organise product categories and use wall bays, aisle runs and end displays where each works best.",
     "cta": "Request a Store Fit-Out Quote",
@@ -291,7 +284,6 @@
       "Product categories, package sizes and quantity of fixtures",
       "Store location and opening or refurbishment schedule"
     ],
-    "showCall": true,
     "gallery": [
       {
         "src": "/assets/black-gondola-run.webp",
@@ -347,7 +339,6 @@
     "title": "Gondola shelving in Nigeria | Ebbatech Nigeria",
     "description": "Compare single-sided gondolas, double-sided aisle units and retail end displays. Get an Ebbatech Nigeria quote for your shop or pharmacy.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Gondola shelving in Nigeria",
     "intro": "Use gondola shelving to give products a defined place on the shop floor. Ebbatech can help choose an arrangement for a wall, central aisle or promotional display.",
     "cta": "Get a Gondola Shelving Quote",
@@ -377,7 +368,6 @@
       "Package sizes, weights and preferred shelf layout",
       "Fixture quantities, finish and delivery location"
     ],
-    "showCall": true,
     "gallery": [
       {
         "src": "/assets/black-double-sided-gondola.webp",
@@ -424,7 +414,6 @@
     "title": "Mobile archive shelving | Ebbatech Nigeria",
     "description": "Plan mobile archive shelving for files, records and document boxes. Discuss storage volume, room layout and user access with Ebbatech Nigeria.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Mobile archive shelving",
     "intro": "Bring file bays closer together and open an access aisle where it is needed. Mobile shelving can help archives, records rooms and libraries make better use of limited floor space.",
     "cta": "Discuss Your Archive",
@@ -454,7 +443,6 @@
       "Number and sizes of document boxes, files or binders",
       "Retrieval frequency and simultaneous users"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/mobile-archive-interior.webp",
@@ -505,7 +493,6 @@
     "title": "Warehouse racking in Nigeria | Ebbatech Nigeria",
     "description": "Compare warehouse racks in Nigeria for pallet access, dense storage or long goods. Discuss racking design and installation with Ebbatech.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Warehouse racking in Nigeria",
     "intro": "Plan storage around how inventory moves through your warehouse. Ebbatech provides warehouse racking design and installation, from comparing layouts and handling routes to coordinating the fit-out.",
     "cta": "Discuss Your Warehouse",
@@ -535,7 +522,6 @@
       "Pallet or item dimensions, weights and inventory volume",
       "Forklift details, stock rotation and access requirements"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/pallet-racking-loaded.webp",
@@ -591,7 +577,6 @@
     "title": "Heavy duty pallet racking | Ebbatech Nigeria",
     "description": "Plan heavy duty racks in Nigeria with Ebbatech. Share pallet loads, forklift details and warehouse dimensions for a pallet racking quote.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Heavy duty pallet racking",
     "intro": "Ebbatech plans pallet racking in Nigeria around loaded pallet weights, forklift operation and warehouse layouts. Adjustable selective racking can give teams direct access to individual pallets.",
     "cta": "Get a Pallet Racking Quote",
@@ -621,7 +606,6 @@
       "Forklift type, model and available lift height",
       "Clear height, facility drawings and dock locations"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/pallet-racking-loaded.webp",
@@ -677,7 +661,6 @@
     "title": "Cantilever racks in Nigeria | Ebbatech Nigeria",
     "description": "Plan cantilever racking for pipes, lumber and steel profiles. Discuss stock length, handling equipment and your warehouse with Ebbatech Nigeria.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Cantilever racks in Nigeria",
     "intro": "Store long goods on projecting arms with an open loading face. Ebbatech reviews the size, shape and handling of items before proposing a cantilever layout.",
     "cta": "Get a Cantilever Racking Quote",
@@ -707,7 +690,6 @@
       "Storage footprint, clear height and loading approach",
       "Handling equipment and restraint requirements"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/cantilever-timber.webp",
@@ -753,7 +735,6 @@
     "title": "Warehouse mezzanine floors | Ebbatech Nigeria",
     "description": "Explore warehouse mezzanine floors for storage, picking and packing. Discuss the available height, floor use and design with Ebbatech Nigeria.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Warehouse mezzanine floors",
     "intro": "A mezzanine can create an upper level for picking, storage or packing where the building and operation can support it. Ebbatech can review layouts and determine whether a mezzanine is suitable for your site.",
     "cta": "Discuss a Mezzanine Project",
@@ -783,7 +764,6 @@
       "Intended use on both levels and expected loads",
       "People, equipment and material access requirements"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/upper-level-shelving.webp",
@@ -829,7 +809,6 @@
     "title": "Industrial steel cabinets | Ebbatech Nigeria",
     "description": "Request a quote for made-to-order industrial steel cabinets for tools, parts or supplies. Discuss size, internal layout, doors and finish with Ebbatech.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Made-to-order industrial steel cabinets",
     "intro": "Keep tools, spares and operating supplies in enclosed storage designed for the way your team works. Ebbatech manufactures steel cabinets to suit agreed dimensions and internal layouts.",
     "cta": "Request a Cabinet Quote",
@@ -859,7 +838,6 @@
       "Stored items and desired shelving or compartment layout",
       "Quantity, finish and any locking requirements"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/steel-cabinet-layout.webp",
@@ -906,7 +884,6 @@
     "title": "Plastic storage bins in Nigeria | Ebbatech Nigeria",
     "description": "Source plastic storage bins for fasteners, tools and spares. Ask Ebbatech Nigeria about open-front and stackable options for your space.",
     "kind": "product",
-    "navLabel": null,
     "h1": "Plastic storage bins in Nigeria",
     "intro": "Give small parts a consistent place on shelves, in cabinets or at a workbench. Ebbatech supplies storage bins for stockrooms, workshops and hand-picking areas.",
     "cta": "Request a Storage Bin Quote",
@@ -936,7 +913,6 @@
       "Shelf, cabinet or workbench dimensions",
       "Quantity, colour and preferred bin style"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/stacked-blue-bins.webp",
@@ -983,7 +959,6 @@
     "title": "Warehouse CAD layout design | Ebbatech Nigeria",
     "description": "Warehouse CAD layout design in Nigeria. Ebbatech plans rack positions, working aisles and handling routes around your site and storage needs.",
     "kind": "service",
-    "navLabel": null,
     "h1": "Warehouse CAD layout design",
     "intro": "For warehouse space optimisation, start with the layout before ordering equipment. Ebbatech uses CAD to compare rack positions, working aisles and routes used by staff, stock and handling equipment.",
     "cta": "Request a Layout Review",
@@ -1013,7 +988,6 @@
       "Pallet data, handling equipment and current workflow",
       "Required storage positions and expansion plans"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/warehouse-home.webp",
@@ -1064,7 +1038,6 @@
     "title": "Custom steel fabrication in Nigeria | Ebbatech",
     "description": "Custom industrial steel fabrication in Nigeria for cabinets, mesh stillages and storage frames. Send Ebbatech your drawing or sketch for a quote.",
     "kind": "service",
-    "navLabel": null,
     "h1": "Custom steel fabrication in Nigeria",
     "intro": "Have a storage problem that needs a purpose-built steel solution? Ebbatech can scope fabrication for mesh stillages, cabinets and storage frames around your drawings and intended use.",
     "cta": "Discuss a Fabrication Project",
@@ -1094,7 +1067,6 @@
       "Intended use, handling method and any loads",
       "Quantity, finish and delivery location"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/mesh-stillage-frame.webp",
@@ -1140,7 +1112,6 @@
     "title": "Warehouse rack installation | Ebbatech Nigeria",
     "description": "Arrange warehouse rack installation, dismantling or relocation with Ebbatech Nigeria. Share your site, layout and proposed work window.",
     "kind": "service",
-    "navLabel": null,
     "h1": "Warehouse rack installation",
     "intro": "Coordinate delivery, installation or relocation of racking around your facility. Ebbatech reviews the layout, site access and planned work window before agreeing the installation scope.",
     "cta": "Discuss Your Installation",
@@ -1170,7 +1141,6 @@
       "Rack drawings, photographs and system details",
       "Floor information, site restrictions and any relocation scope"
     ],
-    "showCall": false,
     "gallery": [
       {
         "src": "/assets/high-bay-project.webp",

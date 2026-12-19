@@ -64,3 +64,12 @@ Workers Builds settings (the Worker name must match `wrangler.jsonc`):
 
 - `public/_headers` sets Cloudflare's security and caching headers, and `noindex` on `workers.dev` addresses. Keep its security headers in sync with `next.config.ts`.
 - The static export does not support server features (API routes, server actions, redirects, rewrites, image optimisation). Images are served as uploaded.
+
+## Editing content (Pages CMS)
+
+`.pages.yml` exposes the five content files in `content/rebuild/` (homepage, 15 product and service pages, 15 location pages, About, Projects) to Pages CMS. Text, links, FAQs, image choices and each page's Google title and description can be edited. Page addresses, the number of pages and the page types are fixed.
+
+- `npm run validate` runs before every build. A bad edit (broken link, missing image, empty heading, changed page address) fails the build, so the last good site stays online.
+- `.pages.yml` is generated: after adding a field to a content file, run `node scripts/generate-pages-config.mjs`. Pages CMS drops any field it does not declare.
+- New images go in `public/assets/` (the "Site images" folder in the CMS). Their sizes are read from the files at build time.
+- The previous site's CMS configuration is kept in `app/_legacy/pages.legacy.yml`.

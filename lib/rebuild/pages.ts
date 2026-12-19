@@ -74,11 +74,7 @@ export const home = homeJson;
 export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug);
 export const locationBySlug = (slug: string) => locations.find((l) => l.slug === slug);
 
-export const HOME_META = {
-  title: "Shelving & Warehouse Racking in Nigeria | Ebbatech",
-  description:
-    "Ebbatech supplies shelving and warehouse racking in Nigeria. Based in Lagos, we provide CAD layout design, steel fabrication, delivery and installation.",
-};
+export const HOME_META = homeJson.seo;
 
 /** All 33 URLs, in sitemap order. */
 export const allPaths = (): string[] => [

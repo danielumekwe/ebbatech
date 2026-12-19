@@ -58,7 +58,6 @@ function parseSolution(p) {
   const find = (re) => s.find((x) => re.test(x.marker));
   const r = { slug: p.path.replace(/\//g, ""), path: p.path, title: p.title, description: descriptions[p.path] };
   r.kind = p.category.startsWith("Service") ? "service" : "product";
-  r.navLabel = null;
 
   const hero = find(/solution-hero/).lines;
   r.h1 = hero.find((l) => l.startsWith("[H1]")).slice(5);
@@ -78,7 +77,6 @@ function parseSolution(p) {
   const aside = find(/solution-enquiry/).lines;
   r.quoteTitle = aside.find((l) => l.startsWith("[H2]")).slice(5);
   r.quoteChecklist = aside.filter((l) => l.startsWith("- ")).map((l) => l.slice(2));
-  r.showCall = aside.some((l) => l.startsWith("[link] Call"));
 
   const gal = find(/product-gallery/);
   r.gallery = [];
