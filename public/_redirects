@@ -1,0 +1,40 @@
+# Cloudflare redirects (static export). Keep in sync with next.config.ts.
+# No-slash URLs -> trailing-slash URLs (301).
+/shelving-in-nigeria /shelving-in-nigeria/ 301
+/medium-duty-shelving /medium-duty-shelving/ 301
+/slotted-angle-racks /slotted-angle-racks/ 301
+/supermarket-shelving /supermarket-shelving/ 301
+/gondola-shelving /gondola-shelving/ 301
+/mobile-archive-shelving /mobile-archive-shelving/ 301
+/warehouse-racking /warehouse-racking/ 301
+/heavy-duty-pallet-racking /heavy-duty-pallet-racking/ 301
+/cantilever-racking /cantilever-racking/ 301
+/warehouse-mezzanine /warehouse-mezzanine/ 301
+/industrial-cabinets /industrial-cabinets/ 301
+/plastic-storage-bins /plastic-storage-bins/ 301
+/warehouse-layout-design /warehouse-layout-design/ 301
+/custom-steel-fabrication /custom-steel-fabrication/ 301
+/rack-installation /rack-installation/ 301
+/about /about/ 301
+/projects /projects/ 301
+/locations/lagos /locations/lagos/ 301
+/locations/ogun /locations/ogun/ 301
+/locations/abuja /locations/abuja/ 301
+/locations/port-harcourt /locations/port-harcourt/ 301
+/locations/kano /locations/kano/ 301
+/locations/ibadan /locations/ibadan/ 301
+/locations/onitsha-nnewi /locations/onitsha-nnewi/ 301
+/locations/aba /locations/aba/ 301
+/locations/benin-city /locations/benin-city/ 301
+/locations/warri /locations/warri/ 301
+/locations/uyo /locations/uyo/ 301
+/locations/enugu /locations/enugu/ 301
+/locations/kaduna /locations/kaduna/ 301
+/locations/sokoto /locations/sokoto/ 301
+/locations/ilorin /locations/ilorin/ 301
+
+# Routes of the previous site.
+/services /#services 301
+/products /#catalogue 301
+/contact /#enquiry 301
+/clients / 301

@@ -1,0 +1,258 @@
+{
+  "path": "/projects/",
+  "title": "Racking and Shelving Projects | Ebbatech Nigeria",
+  "description": "Explore Ebbatech Nigeria projects in warehouse pallet racking, steel stockroom shelving, library shelving and mobile archive installation.",
+  "h1": "Racking and shelving projects",
+  "intro": "See how Ebbatech Nigeria fits out warehouses, stockrooms, libraries and archives, from rack assembly to shelving in use.",
+  "cta": "Request a Free Quotation",
+  "heroImage": {
+    "src": "/assets/projects/high-bay-aisle-and-mesh-guards.webp",
+    "alt": "A central warehouse aisle between tall steel racking blocks with mesh end guards and orange floor barriers",
+    "caption": "High-bay warehouse racking with mesh end guards"
+  },
+  "jumpLinks": [
+    {
+      "label": "Warehouse racking",
+      "href": "#project-gallery"
+    },
+    {
+      "label": "Steel shelving",
+      "href": "#stockroom-shelving"
+    },
+    {
+      "label": "Library and archives",
+      "href": "#archive-shelving"
+    },
+    {
+      "label": "Product views",
+      "href": "#product-examples"
+    }
+  ],
+  "galleries": [
+    {
+      "id": "project-gallery",
+      "title": "Warehouse pallet racking",
+      "images": [
+        {
+          "src": "/assets/projects/high-bay-racking-lanes.webp",
+          "alt": "Long rows of galvanised pallet racking with orange connections and guards at floor level",
+          "caption": "High-bay racking with upright guards"
+        },
+        {
+          "src": "/assets/projects/high-bay-mesh-end-panels.webp",
+          "alt": "Tall orange pallet beams and grey steel frames behind mesh panels at the ends of the rack rows",
+          "caption": "Mesh panels at the ends of the rack rows"
+        },
+        {
+          "src": "/assets/projects/selective-racking-upright-guards.webp",
+          "alt": "Blue upright frames and orange beams with yellow and black guards at the foot of the racking",
+          "caption": "Selective pallet racks with column protection"
+        },
+        {
+          "src": "/assets/projects/selective-racking-side-bracing.webp",
+          "alt": "End view of blue rack uprights connected by diagonal steel bracing beside an open aisle",
+          "caption": "Selective racking and side bracing"
+        },
+        {
+          "src": "/assets/deep-lane-aisle.webp",
+          "alt": "Rows of grey deep-lane pallet rack frames alongside a warehouse aisle",
+          "caption": "Deep-lane racking and aisle layout"
+        },
+        {
+          "src": "/assets/deep-lane-rail-detail.webp",
+          "alt": "Close view of horizontal rails, upright slots and a bolted orange rack connection",
+          "caption": "Rack rails and frame connections"
+        },
+        {
+          "src": "/assets/pallet-racking-end-bay.webp",
+          "alt": "Blue and orange pallet racks with cartons and a floor-level barrier near the end frame",
+          "caption": "Loaded pallet rack with end protection"
+        },
+        {
+          "src": "/assets/ibc-pallet-racking.webp",
+          "alt": "Intermediate bulk containers in wire cages stored on rows of orange pallet rack beams",
+          "caption": "Bulk liquid container storage"
+        },
+        {
+          "src": "/assets/warehouse-home.webp",
+          "alt": "Long warehouse aisle lined with blue uprights and orange pallet rack beams",
+          "caption": "Warehouse aisle example"
+        },
+        {
+          "src": "/assets/high-bay-project.webp",
+          "alt": "Warehouse aisle beside high orange-beam pallet racks and yellow end protection",
+          "caption": "High-bay racking installation"
+        },
+        {
+          "src": "/assets/hero.webp",
+          "alt": "Rows of loaded pallet bays with orange beams and blue frames",
+          "caption": "Heavy-duty pallet racking and loaded bays"
+        },
+        {
+          "src": "/assets/selective.webp",
+          "alt": "Blue and orange warehouse rack bays holding mixed inventory",
+          "caption": "Mixed-load warehouse storage"
+        },
+        {
+          "src": "/assets/projects/racking-components-before-assembly.webp",
+          "alt": "Bundled orange beams and grey steel sections laid out inside a warehouse",
+          "caption": "Warehouse racking staged for assembly"
+        }
+      ]
+    },
+    {
+      "id": "stockroom-shelving",
+      "title": "Stockroom and steel shelving",
+      "images": [
+        {
+          "src": "/assets/projects/blue-upright-wall-shelving.webp",
+          "alt": "A continuous run of white shelves on blue slotted uprights along a tiled room",
+          "caption": "Wall-length steel shelving"
+        },
+        {
+          "src": "/assets/projects/open-room-shelving-rows.webp",
+          "alt": "White steel shelving bays set out in parallel rows in a bright room",
+          "caption": "Freestanding shelving in rows"
+        },
+        {
+          "src": "/assets/projects/textile-roll-storage.webp",
+          "alt": "Blue and orange steel shelving holding rolled and folded materials on multiple levels",
+          "caption": "Shelving for rolls and folded materials"
+        },
+        {
+          "src": "/assets/projects/spare-parts-stockroom-shelving.webp",
+          "alt": "White steel shelves holding boxes, jars and open bins for parts",
+          "caption": "Spare-parts stockroom"
+        },
+        {
+          "src": "/assets/projects/carton-stockroom-shelving.webp",
+          "alt": "Yellow shipping cartons stored on rows of dark steel shelving",
+          "caption": "Stockroom shelving for cartons"
+        },
+        {
+          "src": "/assets/projects/consumables-stockroom-shelving.webp",
+          "alt": "White shelving with packaged supplies and open space for stock",
+          "caption": "Shelving for packaged supplies"
+        },
+        {
+          "src": "/assets/projects/white-shelving-beside-glass-door.webp",
+          "alt": "White steel shelves installed along a wall beside a glass door",
+          "caption": "White shelving beside a glass entrance"
+        },
+        {
+          "src": "/assets/projects/white-shelving-narrow-aisle.webp",
+          "alt": "Parallel rows of white steel shelving beside a narrow aisle",
+          "caption": "Shelving on both sides of a narrow aisle"
+        },
+        {
+          "src": "/assets/projects/freestanding-steel-shelving.webp",
+          "alt": "Single white steel shelving bay with four shelves and braced end frames",
+          "caption": "Freestanding four-tier shelving"
+        },
+        {
+          "src": "/assets/medium-duty-stockroom.webp",
+          "alt": "Blue and orange steel shelf bays holding cartons in a long stockroom",
+          "caption": "Medium-duty shelving in a stockroom"
+        },
+        {
+          "src": "/assets/galvanised-shelving.webp",
+          "alt": "Silver metal shelving units with cartons on several levels in a stockroom",
+          "caption": "Metal shelving for cartons"
+        },
+        {
+          "src": "/assets/upper-level-shelving.webp",
+          "alt": "Stairs between rows of blue and orange shelving on two storage levels",
+          "caption": "Upper-level storage with stair access"
+        }
+      ]
+    },
+    {
+      "id": "archive-shelving",
+      "title": "Library and archive shelving",
+      "images": [
+        {
+          "src": "/assets/projects/library-shelving-aisle.webp",
+          "alt": "Books lining both sides of an aisle on white metal shelving",
+          "caption": "Library shelving and aisle layout"
+        },
+        {
+          "src": "/assets/projects/library-shelving-end-panels.webp",
+          "alt": "White library shelving with solid end panels and several rows of books",
+          "caption": "Library shelves with closed end panels"
+        },
+        {
+          "src": "/assets/projects/archive-carton-shelving.webp",
+          "alt": "Rows of labelled archive cartons on dark slotted steel shelving",
+          "caption": "Fixed shelving for archive cartons"
+        },
+        {
+          "src": "/assets/projects/mobile-archive-frame-assembly.webp",
+          "alt": "An installer working among upright steel frames and mobile shelving bases",
+          "caption": "Mobile archive frames during assembly"
+        },
+        {
+          "src": "/assets/projects/mobile-archive-base-installation.webp",
+          "alt": "Installers fitting base frames over rails on the archive room floor",
+          "caption": "Mobile archive base installation"
+        }
+      ]
+    },
+    {
+      "id": "product-examples",
+      "title": "Product views and installation illustration",
+      "images": [
+        {
+          "src": "/assets/black-gondola-run.webp",
+          "alt": "Multiple black supermarket shelving bays with shelves at both ends",
+          "caption": "Black shelving run with end displays"
+        },
+        {
+          "src": "/assets/black-double-sided-gondola.webp",
+          "alt": "Black double-sided gondola unit with shelves and wire edge rails",
+          "caption": "Black double-sided gondola"
+        },
+        {
+          "src": "/assets/white-metal-shelving.webp",
+          "alt": "Three adjacent white metal shelving units against a grey wall",
+          "caption": "White metal shelving bays"
+        },
+        {
+          "src": "/assets/parts-bin-workbench.webp",
+          "alt": "Red and blue plastic bins holding fasteners on a workshop bench",
+          "caption": "Open-front bins for small parts"
+        },
+        {
+          "src": "/assets/projects/dark-wall-display-shelving.webp",
+          "alt": "Black wall shelving with silver shelf fronts",
+          "caption": "Dark wall display shelving"
+        },
+        {
+          "src": "/assets/projects/white-wall-display-shelving.webp",
+          "alt": "White display shelving with red shelf fronts",
+          "caption": "White wall display shelving"
+        },
+        {
+          "src": "/assets/installation-service-illustration.webp",
+          "alt": "Branded illustration showing installers in orange workwear assembling warehouse racks",
+          "caption": "Rack installation illustration"
+        }
+      ]
+    }
+  ],
+  "planTitle": "Plan a similar fit-out",
+  "planText": "Share your building layout, stock dimensions, loaded weights and handling equipment. Ebbatech can use these to discuss suitable layouts and installation scope.",
+  "related": [
+    {
+      "label": "Warehouse CAD layout design",
+      "href": "/warehouse-layout-design/"
+    },
+    {
+      "label": "Warehouse rack installation",
+      "href": "/rack-installation/"
+    },
+    {
+      "label": "See the original Ebbatech project portfolio",
+      "href": "https://ebbatech.com.ng/projects"
+    }
+  ]
+}

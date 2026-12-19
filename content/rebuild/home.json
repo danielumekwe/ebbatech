@@ -1,0 +1,143 @@
+{
+  "hero": {
+    "h1": "Shelving, Warehouse Racking and Storage Solutions in Nigeria",
+    "h1Accent": "in Nigeria",
+    "lead": "Ebbatech Nigeria Limited provides shelving, warehouse racking and customised industrial storage solutions. Based in Lagos, Nigeria, we deliver and install nationwide.",
+    "primary": { "label": "Request a Free Quotation", "href": "#enquiry" },
+    "secondary": { "label": "Explore Products & Services", "href": "#solution-pages" },
+    "image": { "src": "/assets/warehouse-home.webp", "alt": "Warehouse aisle lined with tall blue and orange pallet racks", "caption": "Warehouse racking aisle" }
+  },
+  "trust": [
+    { "label": "CAD Warehouse Layouts", "href": "#services", "icon": "layout" },
+    { "label": "Racking & Shelving Supply", "href": "#catalogue", "icon": "racks" },
+    { "label": "Nationwide Installation", "href": "#coverage", "icon": "pin" }
+  ],
+  "catalogue": {
+    "eyebrow": "Product catalogue",
+    "h2": "Explore storage systems",
+    "intro": "Compare pallet racking, industrial shelving, supermarket gondolas, mobile archive systems and steel cabinets. For a system tailored to your space, use the",
+    "introLink": "Rack Finder"
+  },
+  "directory": {
+    "h3": "Find your product or service",
+    "groups": [
+      { "h4": "Shelving & retail display", "links": [
+        { "label": "Shelving in Nigeria", "href": "/shelving-in-nigeria/" },
+        { "label": "Medium Duty Shelving", "href": "/medium-duty-shelving/" },
+        { "label": "Slotted Angle Racks", "href": "/slotted-angle-racks/" },
+        { "label": "Supermarket Shelving", "href": "/supermarket-shelving/" },
+        { "label": "Gondola Shelving", "href": "/gondola-shelving/" },
+        { "label": "Mobile Archive Shelving", "href": "/mobile-archive-shelving/" }
+      ] },
+      { "h4": "Warehouse & industrial storage", "links": [
+        { "label": "Warehouse Racking", "href": "/warehouse-racking/" },
+        { "label": "Heavy Duty Pallet Racking", "href": "/heavy-duty-pallet-racking/" },
+        { "label": "Cantilever Racking", "href": "/cantilever-racking/" },
+        { "label": "Warehouse Mezzanine Floors", "href": "/warehouse-mezzanine/" }
+      ] },
+      { "h4": "Fabrication, supplies & services", "links": [
+        { "label": "Industrial Steel Cabinets", "href": "/industrial-cabinets/" },
+        { "label": "Plastic Storage Bins", "href": "/plastic-storage-bins/" },
+        { "label": "Warehouse CAD Layout Design", "href": "/warehouse-layout-design/" },
+        { "label": "Custom Steel Fabrication", "href": "/custom-steel-fabrication/" },
+        { "label": "Warehouse Rack Installation", "href": "/rack-installation/" }
+      ] }
+    ]
+  },
+  "finder": {
+    "eyebrow": "Interactive rack finder",
+    "h2": "What fits your facility?",
+    "intro": "Tell us how you use your space. Get a shortlist and see what to check with Ebbatech before choosing a system.",
+    "fields": [
+      { "name": "facility", "label": "Facility type", "options": ["Select facility type", "Warehouse or distribution centre", "Factory or workshop", "Supermarket, shop or pharmacy", "Office or archive", "Home, garage or pantry"] },
+      { "name": "space", "label": "Available space", "options": ["Describe your space", "Limited floor space", "High ceiling or vertical space", "Open floor space", "Space to be measured"] },
+      { "name": "goods", "label": "Stored goods", "options": ["Select stored goods", "Palletised inventory", "Long stock: pipes, timber or profiles", "Cartons, tools or bins", "Retail merchandise for display", "Files and records", "Household items"] },
+      { "name": "access", "label": "Access requirement", "options": ["Select access requirement", "Direct forklift access to every pallet", "Deep lanes for repeat pallets", "First-in, first-out pallet rotation", "Hand picking or customer access", "Occasional access", "Access needs to be confirmed"] }
+    ],
+    "show": "Show Recommendations",
+    "reset": "Reset",
+    "emptyTitle": "Your shortlist",
+    "emptyText": "Choose an option in each field to see systems that could fit your operation.",
+    "resultTitle": "Systems to consider",
+    "useInEnquiry": "Use in Enquiry"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "h2": "From layout to installation",
+    "intro": "Start with a facility review and warehouse CAD layout. Ebbatech coordinates manufacturing, supply, installation and relocation.",
+    "introLink": { "label": "About Ebbatech", "href": "/about/" },
+    "cards": [
+      { "h3": "CAD Warehouse Layout Design", "text": "Compare warehouse layouts to make better use of floor and vertical space. Plan rack positions, aisles, handling routes and access points before ordering." },
+      { "h3": "Industrial Pallet Racking", "text": "Discuss selective, drive-in, cantilever, gravity flow and shuttle systems for your inventory and handling equipment." },
+      { "h3": "Commercial & Retail Shelving", "text": "Fit out supermarkets, pharmacies, stockrooms and fulfilment facilities with gondolas, boltless shelving or slotted angle racks." },
+      { "h3": "Residential Storage", "text": "Organise garages, pantries and utility rooms with steel shelving selected around the items you need to store." },
+      { "h3": "Safety & Structural Protection", "text": "Discuss a warehouse racking safety inspection, or ask about column guards, rack nets and aisle barriers for your facility." },
+      { "h3": "Nationwide Installation", "text": "Coordinate site delivery, installation, dismantling or rack reconfiguration with Ebbatech’s team. Share the layout, site access and installation window." }
+    ],
+    "fabrication": { "h3": "Custom Steel Fabrication", "text": "Discuss made-to-order steel cabinets, mesh stillages and other steel storage projects with our team.", "link": { "label": "Browse Fabrication & Storage Bins", "href": "#catalogue" } },
+    "feature": {
+      "image": { "src": "/assets/installation.webp", "alt": "An Ebbatech installation in progress with pallet racking beams staged on the floor" },
+      "eyebrow": "From the project floor",
+      "h3": "Pallet racking installation",
+      "text": "Planning a new fit-out or relocating existing racks? Share your site access, installation window and layout with our team.",
+      "link": { "label": "Enquire About Installation", "href": "#enquiry" }
+    }
+  },
+  "industries": {
+    "h2": "Storage solutions by industry",
+    "intro": "Choose a storage system around what moves through your facility, who needs access and how often stock is handled.",
+    "cards": [
+      { "h3": "Warehouse storage solutions for FMCG", "text": "Plan receiving, bulk storage, replenishment and hand picking around stock rotation. Compare direct pallet access and deep-lane options using your stock profile.", "link": { "label": "Explore warehouse racking", "href": "/warehouse-racking/" } },
+      { "h3": "Archive storage solutions for banks", "text": "Make room for files and records while keeping frequently used documents accessible. Compare fixed shelving and mobile archive bays based on retrieval needs.", "link": { "label": "Explore archive shelving", "href": "/mobile-archive-shelving/" } },
+      { "h3": "Storage solutions for oil and gas companies", "text": "Plan separate storage for pipes, heavy components, tools and spare parts. Tell us how goods are handled and which items need enclosed storage.", "link": { "label": "Explore cantilever racking", "href": "/cantilever-racking/" } }
+    ]
+  },
+  "coverage": {
+    "eyebrow": "Service coverage",
+    "h2Lines": ["Based in Lagos.", "Serving businesses nationwide."],
+    "text": "We coordinate supply, delivery and installation from Lagos. Browse the service pages below for local project planning, or select a region to check coverage in your state.",
+    "cta": { "label": "Browse Service Areas", "href": "#locations" },
+    "regions": [
+      { "name": "South West", "states": ["Ekiti", "Lagos", "Ogun", "Ondo", "Osun", "Oyo"] },
+      { "name": "North Central", "states": ["Benue", "FCT (Abuja)", "Kogi", "Kwara", "Nasarawa", "Niger", "Plateau"] },
+      { "name": "North West", "states": ["Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Sokoto", "Zamfara"] },
+      { "name": "North East", "states": ["Adamawa", "Bauchi", "Borno", "Gombe", "Taraba", "Yobe"] },
+      { "name": "South East", "states": ["Abia", "Anambra", "Ebonyi", "Enugu", "Imo"] },
+      { "name": "South South", "states": ["Akwa Ibom", "Bayelsa", "Cross River", "Delta", "Edo", "Rivers"] }
+    ],
+    "locationsTitle": "Find service information for your area",
+    "locations": [
+      { "label": "Lagos", "href": "/locations/lagos/" },
+      { "label": "Ogun", "href": "/locations/ogun/" },
+      { "label": "Abuja", "href": "/locations/abuja/" },
+      { "label": "Port Harcourt", "href": "/locations/port-harcourt/" },
+      { "label": "Kano", "href": "/locations/kano/" },
+      { "label": "Ibadan", "href": "/locations/ibadan/" },
+      { "label": "Onitsha & Nnewi", "href": "/locations/onitsha-nnewi/" },
+      { "label": "Aba", "href": "/locations/aba/" },
+      { "label": "Benin City", "href": "/locations/benin-city/" },
+      { "label": "Warri", "href": "/locations/warri/" },
+      { "label": "Uyo", "href": "/locations/uyo/" },
+      { "label": "Enugu", "href": "/locations/enugu/" },
+      { "label": "Kaduna", "href": "/locations/kaduna/" },
+      { "label": "Sokoto", "href": "/locations/sokoto/" },
+      { "label": "Ilorin", "href": "/locations/ilorin/" }
+    ],
+    "galleryNote": "See Ebbatech’s warehouse fit-outs, loaded pallet bays and high-bay installations.",
+    "galleryLink": { "label": "View Ebbatech’s Project Gallery", "href": "/projects/" }
+  },
+  "enquiry": {
+    "eyebrow": "Project enquiries",
+    "h2": "Tell us about your space",
+    "text": "Tell us about the warehouse, supermarket, office or industrial facility you are setting up or upgrading. Share your location, room dimensions and what you need to store so we can prepare a quotation.",
+    "address": "Ikeja, Lagos, Nigeria",
+    "options": ["Choose an option", "Industrial Pallet Racking", "Commercial & Retail Shelving", "Residential Storage", "Shelving Systems", "Supermarket Shelving", "Warehouse Mezzanine Floors", "CAD Warehouse Layout Design", "Rack inspection or safety review", "Installation or Relocation", "Selective Pallet Racking", "Gondola Shelving", "Medium-Duty Shelving", "Drive-In Pallet Racking", "Gravity Flow Racking", "Pallet Shuttle Racking", "Cantilever Racking", "Boltless Rivet Shelving", "Slotted Angle Rack", "Mobile Archive Shelving", "Home & Garage Shelving", "Heavy-Duty Steel Cabinet", "Custom Steel Fabrication", "Storage Bins", "Rack & Aisle Protection", "Help Choosing a System"],
+    "note": "Review and edit the draft here before choosing to open WhatsApp. You decide when to send it there.",
+    "preview": "Preview WhatsApp Message",
+    "panelTitle": "Review your WhatsApp message",
+    "panelLabel": "Message to Ebbatech Nigeria",
+    "panelNote": "Continuing opens WhatsApp with this draft. Use WhatsApp’s Send button when you’re ready.",
+    "continue": "Continue to WhatsApp",
+    "copy": "Copy Message"
+  }
+}

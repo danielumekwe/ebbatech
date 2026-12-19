@@ -1,27 +1,9 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { allPaths } from "@/lib/rebuild/pages";
+import { absoluteUrl } from "@/lib/rebuild/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.ebbatech.com.ng";
-
-  const routes = [
-    "",
-    "/about",
-    "/services",
-    "/products",
-    "/projects",
-    "/clients",
-    "/contact",
-    "/privacy",
-    "/terms",
-    "/cookies"
-  ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: route === "" ? 1.0 : 0.8,
-  }));
+  return allPaths().map((p) => ({ url: absoluteUrl(p), changeFrequency: "monthly", priority: p === "/" ? 1 : 0.8 }));
 }
