@@ -1,23 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { home } from "@/lib/rebuild/pages";
-import { recommend, type Recommendation, type Selection } from "@/lib/rebuild/catalogue";
+import { FINDER_CLOSING, finderFields, finderSummary, recommend, type FinderKey, type Profile, type Shortlist } from "@/lib/rebuild/catalogue";
 import { requestEnquiry } from "@/lib/rebuild/enquiry-bus";
 
 const f = home.finder;
-const blank: Selection = { facility: "", space: "", goods: "", access: "" };
+const blank: Profile = { facility: "", space: "", goods: "", access: "" };
 
 export default function RackFinder() {
-  const [sel, setSel] = useState<Selection>(blank);
-  const [result, setResult] = useState<Recommendation[] | null>(null);
+  const [profile, setProfile] = useState<Profile>(blank);
+  const [result, setResult] = useState<Shortlist | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    setResult(recommend(sel, f.fields));
+    setResult(recommend(profile));
+    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
   };
   const reset = () => {
-    setSel(blank);
+    setProfile(blank);
     setResult(null);
   };
 
@@ -26,7 +28,7 @@ export default function RackFinder() {
       <form id="rack-form" className="card form-card finder-form" onSubmit={submit} onReset={reset}>
         <div className="form-grid">
           {f.fields.map((field) => {
-            const name = field.name as keyof Selection;
+            const key = field.name as FinderKey;
             return (
               <div key={field.name} className="field">
                 <label htmlFor={`finder-${field.name}`}>{field.label}</label>
@@ -34,13 +36,13 @@ export default function RackFinder() {
                   id={`finder-${field.name}`}
                   name={field.name}
                   required
-                  value={sel[name]}
-                  onChange={(e) => setSel({ ...sel, [name]: e.target.value })}
+                  value={profile[key]}
+                  onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}
                 >
-                  <option value="">{field.options[0]}</option>
-                  {field.options.slice(1).map((o) => (
-                    <option key={o} value={o}>
-                      {o}
+                  <option value="">{field.placeholder}</option>
+                  {Object.entries(finderFields[key].options).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
                     </option>
                   ))}
                 </select>
@@ -69,20 +71,25 @@ export default function RackFinder() {
           </>
         ) : (
           <>
-            <h3 className="result-title">{f.resultTitle}</h3>
-            <p className="visually-hidden">{result.length} systems suggested.</p>
-            {result.length === 0 && <p>{f.emptyText}</p>}
-            {result.map(({ product, guidance }) => (
+            <h3 className="result-title" tabIndex={-1} ref={heading}>
+              {f.resultTitle}
+            </h3>
+            <p className="visually-hidden">{result.items.length} systems suggested.</p>
+            {result.items.map(({ product, reason }) => (
               <div key={product.id} className="result-item">
                 <h4>{product.name}</h4>
-                {guidance.map((g) => (
-                  <p key={g}>{g}</p>
-                ))}
-                <button type="button" className="btn btn-orange" onClick={() => requestEnquiry(product.name)}>
-                  {f.useInEnquiry}
-                </button>
+                <p>{reason}</p>
               </div>
             ))}
+            <p>{result.note}</p>
+            <p>{FINDER_CLOSING}</p>
+            <button
+              type="button"
+              className="btn btn-orange"
+              onClick={() => requestEnquiry(result.interest, finderSummary(profile))}
+            >
+              {f.useInEnquiry}
+            </button>
           </>
         )}
       </div>

@@ -77,7 +77,7 @@ export const products: Product[] = [
     page: "/slotted-angle-racks/",
     description: "Bolted steel shelving for cartons, parts and supplies in stockrooms, workshops and offices.",
     check: "Available floor and wall space, item dimensions and weights, preferred shelf spacing and the installation surface.",
-    // TODO(copy): the live site shows a longer `details` paragraph in this modal; it is not in the handover inventory.
+    details: "Slotted steel uprights provide fixing points for shelf levels. Tell Ebbatech what each shelf will hold and how staff will access it so the layout can accommodate your items and day-to-day picking.",
     images: [img("/assets/slotted-angle.webp", "Product illustration", 1)],
   },
   {
@@ -98,7 +98,7 @@ export const products: Product[] = [
     page: "/industrial-cabinets/",
     description: "Made-to-order steel cabinets for tools, spare parts and supplies in workshops and industrial facilities.",
     check: "Cabinet dimensions, item sizes and weights, preferred internal layout, access needs and required quantity.",
-    // TODO(copy): longer `details` paragraph not in the inventory.
+    details: "Ebbatech manufactures cabinets around what needs to be stored and who needs access. Discuss internal shelves or compartments, door and locking preferences, and the finish you need.",
     images: [img("/assets/steel-cabinet.webp", "Product illustration", 1)],
   },
   {
@@ -106,15 +106,15 @@ export const products: Product[] = [
     page: "/custom-steel-fabrication/",
     description: "Made-to-order steel projects such as mesh stillages and purpose-built storage frames.",
     check: "Intended use, dimensions, loads, quantities, finish and any forklift or site access requirements.",
-    // TODO(copy): longer `details` paragraph not in the inventory.
-    images: [img("/assets/custom-fabrication.webp", "Ebbatech design concept", 1)],
+    details: "Share a sketch, drawing or reference photo with Ebbatech. We review the application, handling method, required finish and site conditions to scope the fabrication and quotation.",
+    images: [img("/assets/custom-fabrication.webp", "Ebbatech design concept", 0)],
   },
   {
     id: "storage-bins", name: "Storage Bins", category: "Fabrication & storage bins", filter: "fabrication",
     page: "/plastic-storage-bins/",
     description: "Storage bins for organising fasteners, spare parts and other small items on shelves, workbenches or in cabinets.",
     check: "Item sizes, quantities, shelf or cabinet dimensions, and any colour, stackability or labelling preferences.",
-    // TODO(copy): longer `details` paragraph not in the inventory.
+    details: "Ebbatech supplies bins for workshop, stockroom and picking areas. Discuss bin sizes and open-front or stackable options based on what needs to fit and how often it is picked.",
     images: [img("/assets/storage-bins.webp", "Product illustration", 1)],
   },
   {
@@ -182,56 +182,175 @@ export const MARKET_LOCATION: Record<string, string> = {
 };
 
 // ---------------------------------------------------------------- rack finder
-// NOTE: recommend() in the original solutions.mjs is not in the handover. Only
-// "Warehouse + High ceiling + Palletised + Direct forklift access" ->
-// "Selective Pallet Racking" is verified. The rules below follow the product
-// descriptions; confirm them with Ebbatech.
-export type Selection = { facility: string; space: string; goods: string; access: string };
+// Ported from the original solutions.mjs (finderFields, recommend, makeDraft, whatsappUrl).
+export const reviewInterest = "CAD Warehouse Layout Design";
 
-const byName = (n: string) => products.find((p) => p.name === n) as Product;
+export const finderFields = {
+  facility: {
+    label: "Facility",
+    options: {
+      warehouse: "Warehouse or distribution centre", factory: "Factory or workshop",
+      retail: "Supermarket, shop or pharmacy", archive: "Office or archive",
+      residential: "Home, garage or pantry",
+    },
+  },
+  space: {
+    label: "Space",
+    options: {
+      compact: "Limited floor space", vertical: "High ceiling or vertical space",
+      open: "Open floor space", unknown: "Space to be measured",
+    },
+  },
+  goods: {
+    label: "Stored goods",
+    options: {
+      pallet: "Palletised inventory", long: "Long stock: pipes, timber or profiles",
+      cartons: "Cartons, tools or bins", merchandise: "Retail merchandise for display",
+      files: "Files and records", household: "Household items",
+    },
+  },
+  access: {
+    label: "Access",
+    options: {
+      direct: "Direct forklift access to every pallet", dense: "Deep lanes for repeat pallets",
+      fifo: "First-in, first-out pallet rotation", hand: "Hand picking or customer access",
+      occasional: "Occasional access", unknown: "Access needs to be confirmed",
+    },
+  },
+} as const;
 
-export const SELECTIVE_GUIDANCE = [
-  "Selective racking provides direct access to individual pallets from the working aisle.",
-  "Confirm usable clear height, overhead obstructions and equipment reach before using upper levels.",
-];
+export type FinderKey = keyof typeof finderFields;
+export type Profile = Record<FinderKey, string>;
+
+const productById: Record<string, Product> = {
+  selective: products.find((p) => p.id === "selective-pallet-racking")!,
+  gondola: products.find((p) => p.id === "gondola-shelving")!,
+  medium: products.find((p) => p.id === "medium-duty-shelving")!,
+  "drive-in": products.find((p) => p.id === "drive-in-pallet-racking")!,
+  flow: products.find((p) => p.id === "gravity-flow-racking")!,
+  shuttle: products.find((p) => p.id === "pallet-shuttle-racking")!,
+  cantilever: products.find((p) => p.id === "cantilever-racking")!,
+  boltless: products.find((p) => p.id === "boltless-rivet-shelving")!,
+  slotted: products.find((p) => p.id === "slotted-angle-rack")!,
+  archive: products.find((p) => p.id === "mobile-archive-shelving")!,
+  home: products.find((p) => p.id === "home-garage-shelving")!,
+};
+
+export type Shortlist = { items: { product: Product; reason: string }[]; note: string; interest: string };
+type Pick = [string, string];
+
+function shortlist(items: Pick[], note: string): Shortlist {
+  return {
+    items: items.map(([id, reason]) => ({ product: productById[id], reason })),
+    note,
+    interest: items.length ? productById[items[0][0]].name : reviewInterest,
+  };
+}
+
+const palletAccess = new Set(["direct", "dense", "fifo"]);
+
+export function recommend(profile: Profile): Shortlist {
+  const { facility, space, goods, access } = profile;
+  for (const key of Object.keys(finderFields) as FinderKey[]) {
+    if (!Object.hasOwn(finderFields[key].options, profile[key])) throw new TypeError("Select all four rack finder inputs.");
+  }
+  const industrial = facility === "warehouse" || facility === "factory";
+  const spaceNote = {
+    compact: "Measure the usable footprint, access routes and aisle widths before choosing a layout.",
+    vertical: "Confirm usable clear height, overhead obstructions and equipment reach before using upper levels.",
+    open: "Confirm the layout around circulation, replenishment routes and any fixed obstructions.",
+    unknown: "Measure the usable floor area and clear height so Ebbatech can assess the layout.",
+  }[space as "compact" | "vertical" | "open" | "unknown"];
+
+  if ((goods === "pallet" || goods === "long") && !industrial) {
+    const note =
+      facility === "retail"
+        ? "Ask Ebbatech to review a back-of-house receiving and storage area for these goods."
+        : "Ask Ebbatech to review the site and handling arrangements for these goods.";
+    return shortlist([], note + " " + spaceNote);
+  }
+  if ((goods === "pallet" && access === "hand") || (goods !== "pallet" && palletAccess.has(access))) {
+    return shortlist(
+      [],
+      "The goods and access needs point to different systems. Confirm how items arrive, how they are picked and what equipment will be used. " + spaceNote,
+    );
+  }
+  if (goods === "pallet") {
+    if (access === "dense") {
+      const drive: Pick = ["drive-in", "Compare drive-in lanes if fewer stock lines can be grouped and retrieved together. Confirm stock rotation and forklift access."];
+      const shuttle: Pick = ["shuttle", "Compare shuttle lanes for repeat pallets where storage density and throughput matter. Confirm pallet compatibility and handling equipment."];
+      return shortlist(space === "compact" ? [shuttle, drive] : [drive, shuttle], spaceNote);
+    }
+    if (access === "fifo") {
+      return shortlist([["flow", "Gravity flow supports first-in, first-out rotation. Check that both loading and picking ends can be reached safely."]], spaceNote);
+    }
+    const reason =
+      access === "direct"
+        ? "Selective racking provides direct access to individual pallets from the working aisle."
+        : "Use selective racking as a starting point while you confirm pallet access and stock rotation.";
+    return shortlist([["selective", reason]], spaceNote);
+  }
+  if (goods === "long") {
+    return shortlist([["cantilever", "Open-front arms suit long goods. Confirm length, support points and a safe way to handle and restrain the stock."]], spaceNote);
+  }
+  if (goods === "merchandise") {
+    if (facility === "retail") {
+      const reason =
+        space === "compact"
+          ? "Start by comparing single-sided wall bays. Check aisle and customer access before adding floor displays."
+          : "Compare single-sided wall bays and double-sided aisle displays based on how customers move through the shop.";
+      return shortlist([["gondola", reason]], spaceNote);
+    }
+    if (facility !== "residential") {
+      return shortlist([["gondola", "Consider gondolas if customers need to browse the merchandise. Confirm where the display will sit."]], spaceNote);
+    }
+    return shortlist([["home", "Compare home shelving for household display and storage. Check shelf depth and item weights."]], spaceNote);
+  }
+  if (facility === "residential" || goods === "household") {
+    return shortlist([["home", "Compare steel shelving for individually accessible household items. Keep frequently used items within easy reach."]], spaceNote);
+  }
+  if (goods === "files") {
+    const fixed: Pick = ["slotted", "Fixed shelving gives direct access to frequently retrieved records."];
+    const mobile: Pick = ["archive", "Mobile bays can make better use of limited floor space when users can share an aisle. Check floor suitability and simultaneous access needs."];
+    const compareMobile = space === "compact" || access === "occasional";
+    return shortlist(compareMobile ? [mobile, fixed] : [fixed], spaceNote);
+  }
+  const boltless: Pick = ["boltless", "Configurable bays help organise cartons and bins for manual picking."];
+  const medium: Pick = ["medium", "Compare medium-duty shelving for cartons, stock and tools. Confirm item weights and shelf requirements."];
+  return shortlist(industrial && space !== "compact" ? [medium, boltless] : [boltless, medium], spaceNote);
+}
+
+/** Sentence printed under the shortlist in the approved design. */
 export const FINDER_CLOSING = "Ebbatech confirms system fit, dimensions and load ratings after reviewing your site and goods.";
 
-export type Recommendation = { product: Product; guidance: string[] };
+export function finderSummary(profile: Profile): string {
+  return (Object.keys(finderFields) as FinderKey[])
+    .map((key) => finderFields[key].label + ": " + (finderFields[key].options as Record<string, string>)[profile[key]])
+    .join("\n");
+}
 
-export function recommend(sel: Selection, fields: { name: string; options: string[] }[]): Recommendation[] {
-  const opt = (name: keyof Selection) => fields.find((f) => f.name === name)!.options.indexOf(sel[name]);
-  const facility = opt("facility"), space = opt("space"), goods = opt("goods"), access = opt("access");
-  const names: string[] = [];
-  const add = (...n: string[]) => n.forEach((x) => !names.includes(x) && names.push(x));
+// ------------------------------------------------------------ WhatsApp draft
+export type EnquiryValues = { name: string; company: string; location: string; interest: string; details: string };
 
-  if (goods === 1) {
-    // Palletised inventory
-    if (access === 2) add("Drive-In Pallet Racking", ...(space === 2 || space === 3 ? ["Pallet Shuttle Racking"] : []));
-    else if (access === 3) add("Gravity Flow Racking");
-    else if (access === 5) add("Drive-In Pallet Racking", "Pallet Shuttle Racking");
-    else add("Selective Pallet Racking");
-  } else if (goods === 2) {
-    add("Cantilever Racking");
-  } else if (goods === 3) {
-    if (facility === 5) add("Home & Garage Shelving");
-    else add("Medium-Duty Shelving", "Boltless Rivet Shelving", "Slotted Angle Rack");
-  } else if (goods === 4) {
-    add("Gondola Shelving");
-    if (facility === 1) add("Medium-Duty Shelving");
-  } else if (goods === 5) {
-    if (space === 1 || access === 5) add("Mobile Archive Shelving", "Slotted Angle Rack");
-    else add("Slotted Angle Rack", "Mobile Archive Shelving");
-  } else if (goods === 6) {
-    add("Home & Garage Shelving");
-  }
+export function makeDraft(values: EnquiryValues, interests: string[], enquiryContext = ""): string {
+  const name = values.name.trim();
+  const company = values.company.trim();
+  const location = values.location.trim();
+  const interest = values.interest.trim();
+  const details = values.details.trim();
+  if (!name || !location || !details || !interests.includes(interest)) return "";
+  return [
+    "Hello Ebbatech Nigeria, I\u2019d like to discuss a storage project.",
+    "Name: " + name + (company ? "\nCompany: " + company : ""),
+    "Project location: " + location + "\nService or product: " + interest,
+    "Project details: " + details,
+    enquiryContext,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
 
-  return names.map((n) => {
-    const product = byName(n);
-    const guidance =
-      n === "Selective Pallet Racking"
-        ? [...SELECTIVE_GUIDANCE, FINDER_CLOSING]
-        : // TODO(copy): the original per-system guidance text is not in the handover.
-          [product.description, `Share: ${product.check}`, FINDER_CLOSING];
-    return { product, guidance };
-  });
+export function whatsappUrl(draft: string): string {
+  const message = draft.trim();
+  return message ? "https://wa.me/2348034484931?text=" + encodeURIComponent(message.toWellFormed()) : "";
 }

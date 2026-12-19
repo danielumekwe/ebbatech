@@ -7,7 +7,7 @@ import { filters, productsFor, type FilterId, type Product } from "@/lib/rebuild
 import { requestEnquiry } from "@/lib/rebuild/enquiry-bus";
 
 // Photographs fill the card frame; cut-outs and illustrations sit on white (as in the approved design).
-const COVER = new Set(["selective-pallet-racking", "gondola-shelving", "gravity-flow-racking", "pallet-shuttle-racking", "cantilever-racking", "storage-bins"]);
+const COVER = new Set(["selective-pallet-racking", "gondola-shelving", "cantilever-racking"]);
 
 export default function Catalogue() {
   const [filter, setFilter] = useState<FilterId>("featured");

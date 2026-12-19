@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { home } from "@/lib/rebuild/pages";
-import { CONTACT } from "@/lib/rebuild/site";
-import { ENQUIRE_EVENT } from "@/lib/rebuild/enquiry-bus";
-import { MARKET_LOCATION, SOLUTION_INTEREST } from "@/lib/rebuild/catalogue";
+import { ENQUIRE_EVENT, type EnquireDetail } from "@/lib/rebuild/enquiry-bus";
+import { MARKET_LOCATION, SOLUTION_INTEREST, makeDraft, whatsappUrl } from "@/lib/rebuild/catalogue";
 
 const e = home.enquiry;
 
@@ -15,6 +14,7 @@ export default function EnquiryForm() {
   const [interest, setInterest] = useState("");
   const [details, setDetails] = useState("");
   const [draft, setDraft] = useState<string | null>(null);
+  const [context, setContext] = useState("");
   const [copied, setCopied] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -33,8 +33,9 @@ export default function EnquiryForm() {
   // "Enquire About This Product" and "Use in Enquiry".
   useEffect(() => {
     const onEnquire = (ev: Event) => {
-      const value = (ev as CustomEvent<{ interest: string }>).detail.interest;
+      const { interest: value, context: ctx = "" } = (ev as CustomEvent<EnquireDetail>).detail;
       if (e.options.includes(value)) setInterest(value);
+      setContext(ctx);
       document.getElementById("enquiry")?.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
@@ -44,19 +45,13 @@ export default function EnquiryForm() {
     return () => window.removeEventListener(ENQUIRE_EVENT, onEnquire);
   }, []);
 
-  const buildDraft = () =>
-    [
-      "Hello Ebbatech Nigeria, I'd like to discuss a storage project.",
-      `Name: ${name.trim()}`,
-      ...(company.trim() ? [`Company: ${company.trim()}`] : []),
-      `Project location: ${location.trim()}`,
-      `Service or product: ${interest}`,
-      `Project details: ${details.trim()}`,
-    ].join("\n");
+  const buildDraft = () => makeDraft({ name, company, location, interest, details }, e.options, context);
 
   const preview = (ev: React.FormEvent) => {
     ev.preventDefault();
-    setDraft(buildDraft());
+    const text = buildDraft();
+    if (!text) return;
+    setDraft(text);
     setCopied(false);
     requestAnimationFrame(() => panelRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   };
@@ -120,7 +115,7 @@ export default function EnquiryForm() {
           <div className="form-actions">
             <a
               className="btn btn-orange"
-              href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(draft)}`}
+              href={whatsappUrl(draft)}
               target="_blank"
               rel="noopener noreferrer"
             >
