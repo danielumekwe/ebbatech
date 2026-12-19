@@ -8,7 +8,7 @@ const out = {};
 for (const line of md.split("\n")) {
   const c = line.split("|").map((s) => s.trim());
   if (!/^\d+$/.test(c[1] || "")) continue;
-  const [, , file, , , dims, size, where, alt] = c;
+  const [, , file, , , dims, , , alt] = c;
   const m = dims.match(/(\d+)×(\d+)/);
   out[file] = m ? { width: +m[1], height: +m[2], alt: alt } : { alt };
 }
