@@ -3,74 +3,109 @@
 import { useEffect, useRef, useState } from "react";
 import { home } from "@/lib/rebuild/pages";
 import { ENQUIRE_EVENT, type EnquireDetail } from "@/lib/rebuild/enquiry-bus";
-import { MARKET_LOCATION, SOLUTION_INTEREST, makeDraft, whatsappUrl } from "@/lib/rebuild/catalogue";
+import { MARKET_LOCATION, SOLUTION_SOURCE, makeDraft, whatsappUrl } from "@/lib/rebuild/catalogue";
 
 const e = home.enquiry;
+const REQUIRED_MESSAGE = "Please complete this field.";
 
 export default function EnquiryForm() {
+  const form = useRef<HTMLFormElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const draftRef = useRef<HTMLTextAreaElement>(null);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [location, setLocation] = useState("");
   const [interest, setInterest] = useState("");
   const [details, setDetails] = useState("");
-  const [draft, setDraft] = useState<string | null>(null);
   const [context, setContext] = useState("");
-  const [copied, setCopied] = useState(false);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [status, setStatus] = useState("");
 
-  // Pre-fill from ?solution=<slug>#enquiry and ?market=<slug>#enquiry.
+  const invalidate = () => {
+    setPanelOpen(false);
+    setDraft("");
+    setStatus("");
+  };
+
+  // Pre-fill from ?solution=<slug>#enquiry and ?market=<slug>#enquiry (read once after hydration).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const solution = q.get("solution");
     const market = q.get("market");
-    /* eslint-disable react-hooks/set-state-in-effect -- one-time read of the URL after hydration */
-    if (solution && SOLUTION_INTEREST[solution]) setInterest(SOLUTION_INTEREST[solution]);
-    if (market && MARKET_LOCATION[market]) setLocation(MARKET_LOCATION[market]);
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (solution && Object.hasOwn(SOLUTION_SOURCE, solution)) {
+      setInterest(SOLUTION_SOURCE[solution].interest);
+      setContext("Solution page: " + SOLUTION_SOURCE[solution].label);
+    }
+    if (market && Object.hasOwn(MARKET_LOCATION, market)) setLocation(MARKET_LOCATION[market]);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  // "Enquire About This Product" and "Use in Enquiry".
+  // prefillEnquiry(): "Enquire About This Product", "Use in Enquiry" and "Enquire About Installation".
   useEffect(() => {
     const onEnquire = (ev: Event) => {
       const { interest: value, context: ctx = "" } = (ev as CustomEvent<EnquireDetail>).detail;
-      if (e.options.includes(value)) setInterest(value);
+      setInterest(value);
       setContext(ctx);
-      document.getElementById("enquiry")?.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
+      setPanelOpen(false);
+      setDraft("");
+      setStatus("");
+      window.location.hash = "enquiry";
       nameRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener(ENQUIRE_EVENT, onEnquire);
     return () => window.removeEventListener(ENQUIRE_EVENT, onEnquire);
   }, []);
 
-  const buildDraft = () => makeDraft({ name, company, location, interest, details }, e.options, context);
+  const onFormInput = (ev: React.FormEvent<HTMLFormElement>) => {
+    const target = ev.target as HTMLInputElement;
+    if (target.required) target.setCustomValidity("");
+    if (target.id === "f-interest") setContext("");
+    if (panelOpen) invalidate();
+  };
 
   const preview = (ev: React.FormEvent) => {
     ev.preventDefault();
-    const text = buildDraft();
+    for (const id of ["f-name", "f-location", "f-details"]) {
+      const input = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement;
+      if (!input.value.trim()) {
+        input.setCustomValidity(REQUIRED_MESSAGE);
+        input.reportValidity();
+        return;
+      }
+    }
+    const text = makeDraft({ name, company, location, interest, details }, e.options, context);
     if (!text) return;
     setDraft(text);
-    setCopied(false);
-    requestAnimationFrame(() => panelRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    setStatus("");
+    setPanelOpen(true);
+    requestAnimationFrame(() => titleRef.current?.focus());
   };
 
   const copy = async () => {
-    if (draft === null) return;
-    try {
-      await navigator.clipboard.writeText(draft);
-    } catch {
-      const ta = document.getElementById("message-draft") as HTMLTextAreaElement | null;
-      ta?.select();
-      document.execCommand("copy");
+    const text = draft.trim();
+    if (!text) {
+      setStatus("Enter a message to copy.");
+      draftRef.current?.focus();
+      return;
     }
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Message copied.");
+    } catch {
+      draftRef.current?.focus();
+      draftRef.current?.select();
+      setStatus("Message selected. Use your device’s copy command.");
+    }
   };
+
+  const url = whatsappUrl(draft);
 
   return (
     <div className="enquiry-wrap">
-      <form id="enquiry-form" className="card form-card" onSubmit={preview}>
+      <form id="enquiry-form" ref={form} className="card form-card" onSubmit={preview} onInput={onFormInput} onChange={onFormInput}>
         <div className="form-grid">
           <div className="field">
             <label htmlFor="f-name">Your name</label>
@@ -106,30 +141,33 @@ export default function EnquiryForm() {
         </button>
       </form>
 
-      {draft !== null && (
-        <section id="message-panel" className="card form-card message-panel" ref={panelRef} aria-labelledby="message-panel-title">
-          <h3 id="message-panel-title">{e.panelTitle}</h3>
-          <label htmlFor="message-draft">{e.panelLabel}</label>
-          <textarea id="message-draft" rows={8} value={draft} onChange={(x) => { setDraft(x.target.value); setCopied(false); }} />
-          <p className="form-note">{e.panelNote}</p>
-          <div className="form-actions">
-            <a
-              className="btn btn-orange"
-              href={whatsappUrl(draft)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {e.continue}
-            </a>
-            <button type="button" className="btn btn-outline" onClick={copy}>
-              {e.copy}
-            </button>
-          </div>
-          <p className="visually-hidden" role="status" aria-live="polite">
-            {copied ? "Message copied." : ""}
-          </p>
-        </section>
-      )}
+      <section id="message-panel" className="card form-card message-panel" hidden={!panelOpen} aria-labelledby="message-title">
+        <h3 id="message-title" ref={titleRef} tabIndex={-1}>
+          {e.panelTitle}
+        </h3>
+        <label htmlFor="message-draft">{e.panelLabel}</label>
+        <textarea id="message-draft" ref={draftRef} rows={8} value={draft} onChange={(x) => { setDraft(x.target.value); setStatus(""); }} />
+        <p className="form-note">{e.panelNote}</p>
+        <div className="form-actions">
+          <a
+            id="whatsapp-link"
+            className="btn btn-orange"
+            href={url || undefined}
+            aria-disabled={url ? undefined : "true"}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(ev) => !url && ev.preventDefault()}
+          >
+            {e.continue}
+          </a>
+          <button type="button" id="copy-message" className="btn btn-outline" onClick={copy}>
+            {e.copy}
+          </button>
+        </div>
+        <p id="message-status" className="status-text" role="status" aria-live="polite">
+          {status}
+        </p>
+      </section>
     </div>
   );
 }

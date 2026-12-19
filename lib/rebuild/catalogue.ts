@@ -142,27 +142,26 @@ export function productsFor(filter: FilterId): Product[] {
 }
 
 // ---------------------------------------------------------------- enquiry maps
-// NOTE: the original enquiry-sources.mjs is not in the handover. Only
-// gondola-shelving, lagos and onitsha-nnewi were verified; the rest are
-// reconstructed to the same pattern and must be confirmed.
-export const SOLUTION_INTEREST: Record<string, string> = {
-  "shelving-in-nigeria": "Shelving Systems",
-  "medium-duty-shelving": "Medium-Duty Shelving",
-  "slotted-angle-racks": "Slotted Angle Rack",
-  "supermarket-shelving": "Supermarket Shelving",
-  "gondola-shelving": "Gondola Shelving",
-  "mobile-archive-shelving": "Mobile Archive Shelving",
-  "warehouse-racking": "Industrial Pallet Racking",
-  "heavy-duty-pallet-racking": "Selective Pallet Racking",
-  "cantilever-racking": "Cantilever Racking",
-  "warehouse-mezzanine": "Warehouse Mezzanine Floors",
-  "industrial-cabinets": "Heavy-Duty Steel Cabinet",
-  "plastic-storage-bins": "Storage Bins",
-  "warehouse-layout-design": "CAD Warehouse Layout Design",
-  "custom-steel-fabrication": "Custom Steel Fabrication",
-  "rack-installation": "Installation or Relocation",
+// From the original enquiry-sources.mjs (verified: no differences).
+export const SOLUTION_SOURCE: Record<string, { interest: string; label: string }> = {
+  "shelving-in-nigeria": { interest: "Shelving Systems", label: "Shelving in Nigeria" },
+  "warehouse-racking": { interest: "Industrial Pallet Racking", label: "Warehouse Racking" },
+  "heavy-duty-pallet-racking": { interest: "Selective Pallet Racking", label: "Heavy Duty Pallet Racking" },
+  "medium-duty-shelving": { interest: "Medium-Duty Shelving", label: "Medium Duty Shelving" },
+  "slotted-angle-racks": { interest: "Slotted Angle Rack", label: "Slotted Angle Racks" },
+  "supermarket-shelving": { interest: "Supermarket Shelving", label: "Supermarket Shelving" },
+  "gondola-shelving": { interest: "Gondola Shelving", label: "Gondola Shelving" },
+  "cantilever-racking": { interest: "Cantilever Racking", label: "Cantilever Racking" },
+  "mobile-archive-shelving": { interest: "Mobile Archive Shelving", label: "Mobile Archive Shelving" },
+  "warehouse-mezzanine": { interest: "Warehouse Mezzanine Floors", label: "Warehouse Mezzanine Floors" },
+  "industrial-cabinets": { interest: "Heavy-Duty Steel Cabinet", label: "Industrial Steel Cabinets" },
+  "plastic-storage-bins": { interest: "Storage Bins", label: "Plastic Storage Bins" },
+  "warehouse-layout-design": { interest: "CAD Warehouse Layout Design", label: "Warehouse CAD Layout Design" },
+  "custom-steel-fabrication": { interest: "Custom Steel Fabrication", label: "Custom Steel Fabrication" },
+  "rack-installation": { interest: "Installation or Relocation", label: "Warehouse Rack Installation" },
 };
 
+// From the original enquiry-sources.mjs (verified: no differences).
 export const MARKET_LOCATION: Record<string, string> = {
   lagos: "Lagos State",
   ogun: "Ogun State",

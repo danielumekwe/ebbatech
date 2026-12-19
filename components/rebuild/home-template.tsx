@@ -6,6 +6,7 @@ import RackFinder from "./rack-finder";
 import CoverageTabs from "./coverage-tabs";
 import EnquiryForm from "./enquiry-form";
 import JsonLd from "./json-ld";
+import { FabricationLink, InstallationLink } from "./home-links";
 import { home } from "@/lib/rebuild/pages";
 import { CONTACT, COMPANY_NAME, SITE_URL, absoluteUrl, OG_IMAGE } from "@/lib/rebuild/site";
 
@@ -145,9 +146,7 @@ export default function HomeTemplate() {
           <article className="service-card service-wide">
             <h3>{services.fabrication.h3}</h3>
             <p>{services.fabrication.text}</p>
-            <Link href={services.fabrication.link.href} className="text-link">
-              {services.fabrication.link.label}
-            </Link>
+            <FabricationLink href={services.fabrication.link.href} label={services.fabrication.link.label} />
           </article>
           <article className="feature-card">
             <SiteImage src={services.feature.image.src} alt={services.feature.image.alt} sizes="(max-width: 800px) 100vw, 520px" />
@@ -155,9 +154,7 @@ export default function HomeTemplate() {
               <Eyebrow>{services.feature.eyebrow}</Eyebrow>
               <h3>{services.feature.h3}</h3>
               <p>{services.feature.text}</p>
-              <Link href={services.feature.link.href} className="text-link">
-                {services.feature.link.label}
-              </Link>
+              <InstallationLink href={services.feature.link.href} label={services.feature.link.label} />
             </div>
           </article>
         </div>

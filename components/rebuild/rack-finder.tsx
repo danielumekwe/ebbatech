@@ -16,7 +16,7 @@ export default function RackFinder() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setResult(recommend(profile));
-    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => heading.current?.focus());
   };
   const reset = () => {
     setProfile(blank);
@@ -25,7 +25,7 @@ export default function RackFinder() {
 
   return (
     <div className="finder-grid">
-      <form id="rack-form" className="card form-card finder-form" onSubmit={submit} onReset={reset}>
+      <form id="rack-form" className="card form-card finder-form" onSubmit={submit} onReset={reset} onChange={() => setResult(null)}>
         <div className="form-grid">
           {f.fields.map((field) => {
             const key = field.name as FinderKey;
@@ -72,21 +72,30 @@ export default function RackFinder() {
         ) : (
           <>
             <h3 className="result-title" tabIndex={-1} ref={heading}>
-              {f.resultTitle}
+              {result.items.length ? f.resultTitle : "Start with a layout review"}
             </h3>
-            <p className="visually-hidden">{result.items.length} systems suggested.</p>
-            {result.items.map(({ product, reason }) => (
-              <div key={product.id} className="result-item">
-                <h4>{product.name}</h4>
-                <p>{reason}</p>
-              </div>
-            ))}
+            <p className="visually-hidden" role="status">
+              {result.items.length ? `${result.items.length} systems suggested.` : "Layout review suggested."}
+            </p>
+            {result.items.length > 0 && (
+              <ul className="result-product-list">
+                {result.items.map(({ product, reason }) => (
+                  <li key={product.id} className="result-item">
+                    <h4>{product.name}</h4>
+                    <p>{reason}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
             <p>{result.note}</p>
-            <p>{FINDER_CLOSING}</p>
+            {result.items.length > 0 && <p>{FINDER_CLOSING}</p>}
             <button
               type="button"
               className="btn btn-orange"
-              onClick={() => requestEnquiry(result.interest, finderSummary(profile))}
+              onClick={() => {
+                const recommended = result.items.map(({ product }) => product.name).join(", ") || "Layout review";
+                requestEnquiry(result.interest, "Rack Finder selections\n" + finderSummary(profile) + "\nShortlist: " + recommended);
+              }}
             >
               {f.useInEnquiry}
             </button>

@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SiteImage from "./site-image";
 import { filters, productsFor, type FilterId, type Product } from "@/lib/rebuild/catalogue";
-import { requestEnquiry } from "@/lib/rebuild/enquiry-bus";
+import { FILTER_EVENT, requestEnquiry } from "@/lib/rebuild/enquiry-bus";
 
 // Photographs fill the card frame; cut-outs and illustrations sit on white (as in the approved design).
 const COVER = new Set(["selective-pallet-racking", "gondola-shelving", "cantilever-racking"]);
@@ -14,6 +14,20 @@ export default function Catalogue() {
   const [active, setActive] = useState<Product | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const list = productsFor(filter);
+  const chips = useRef<HTMLDivElement>(null);
+
+  // "Browse Fabrication & Storage Bins" applies the Fabrication filter and focuses its button.
+  useEffect(() => {
+    const onFilter = (ev: Event) => {
+      const id = (ev as CustomEvent<string>).detail as FilterId;
+      setFilter(id);
+      requestAnimationFrame(() =>
+        chips.current?.querySelector<HTMLButtonElement>(`[data-filter="${id}"]`)?.focus({ preventScroll: true }),
+      );
+    };
+    window.addEventListener(FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(FILTER_EVENT, onFilter);
+  }, []);
 
   const open = (p: Product) => {
     setActive(p);
@@ -24,12 +38,13 @@ export default function Catalogue() {
 
   return (
     <>
-      <div className="chip-row" role="group" aria-label="Filter products">
+      <div className="chip-row" role="group" aria-label="Filter products" ref={chips}>
         {filters.map((f) => (
           <button
             key={f.id}
             type="button"
             className="chip"
+            data-filter={f.id}
             aria-pressed={filter === f.id}
             onClick={() => setFilter(f.id)}
           >
@@ -53,11 +68,11 @@ export default function Catalogue() {
               <h3>{p.name}</h3>
               <p>{p.description}</p>
               <div className="card-links">
-                <button type="button" className="text-link" onClick={() => open(p)} aria-haspopup="dialog">
+                <button type="button" className="text-link" onClick={() => open(p)} aria-haspopup="dialog" aria-label={`View details for ${p.name}`}>
                   View Details
                 </button>
                 {p.page && (
-                  <Link href={p.page} className="text-link">
+                  <Link href={p.page} className="text-link" aria-label={`${p.name} product page`}>
                     Product Page
                   </Link>
                 )}
@@ -82,15 +97,17 @@ export default function Catalogue() {
             </button>
             <p className="eyebrow">{active.category}</p>
             <h2 id="product-dialog-title">{active.name}</h2>
-            <p>{active.description}</p>
-            {active.details && <p>{active.details}</p>}
-            {active.images.length > 1 && (
+            <p>{active.details ?? active.description}</p>
+            {!active.page && (
               <ul className="dialog-thumbs">
                 {active.images.map((im) => (
                   <li key={im.src}>
-                    <a href={im.src} target="_blank" rel="noopener noreferrer">
-                      <SiteImage src={im.src} alt={im.alt} sizes="160px" />
-                    </a>
+                    <figure>
+                      <a href={im.src} target="_blank" rel="noopener noreferrer" aria-label={`Open larger image: ${im.caption}`}>
+                        <SiteImage src={im.src} alt={im.alt} sizes="200px" />
+                      </a>
+                      <figcaption>{im.caption}</figcaption>
+                    </figure>
                   </li>
                 ))}
               </ul>
