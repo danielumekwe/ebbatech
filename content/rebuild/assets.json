@@ -365,5 +365,405 @@
     "width": 564,
     "height": 564,
     "alt": "Three adjacent white metal shelving units against a grey wall — caption: White metal shelving bays"
+  },
+  "black-double-sided-gondola-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "black-double-sided-gondola-800.webp": {
+    "width": 800,
+    "height": 800
+  },
+  "black-gondola-run-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "black-gondola-run-800.webp": {
+    "width": 800,
+    "height": 800
+  },
+  "blue-stockroom-shelving-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "boltless-shelf-kit-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "boltless-shelf-kit-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "cad-warehouse-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "cad-warehouse-800.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "cantilever-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "cantilever-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "cantilever-timber-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "cantilever-timber-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "commercial-shelving-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "commercial-shelving-800.webp": {
+    "width": 800,
+    "height": 800
+  },
+  "deep-lane-aisle-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "deep-lane-aisle-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "deep-lane-entrance-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "deep-lane-rail-detail-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "gondola-480.webp": {
+    "width": 480,
+    "height": 853
+  },
+  "gravity-flow-lanes-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "gravity-flow-lanes-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "gravity-flow-overview-480.webp": {
+    "width": 480,
+    "height": 600
+  },
+  "gravity-flow-overview-800.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "hero-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "high-bay-project-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "ibc-pallet-racking-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "industrial-cabinet-overview-480.webp": {
+    "width": 480,
+    "height": 600
+  },
+  "industrial-cabinet-overview-800.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "installation-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "installation-service-illustration-1200.webp": {
+    "width": 1200,
+    "height": 675
+  },
+  "installation-service-illustration-480.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "installation-service-illustration-800.webp": {
+    "width": 800,
+    "height": 450
+  },
+  "medium-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "medium-duty-configuration-480.webp": {
+    "width": 480,
+    "height": 402
+  },
+  "medium-duty-stockroom-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "mesh-stillage-frame-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "mesh-stillage-frame-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "mobile-archive-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "mobile-archive-800.webp": {
+    "width": 800,
+    "height": 800
+  },
+  "mobile-archive-interior-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "mobile-archive-interior-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "mobile-archive-overview-480.webp": {
+    "width": 480,
+    "height": 600
+  },
+  "mobile-archive-overview-800.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "pallet-racking-end-bay-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "pallet-racking-loaded-1200.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "pallet-racking-loaded-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "pallet-racking-loaded-800.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "pallet-shuttle-carriage-480.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "pallet-shuttle-carriage-800.webp": {
+    "width": 800,
+    "height": 450
+  },
+  "pallet-shuttle-overview-480.webp": {
+    "width": 480,
+    "height": 600
+  },
+  "pallet-shuttle-overview-800.webp": {
+    "width": 800,
+    "height": 1000
+  },
+  "parts-bin-workbench-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "parts-bin-workbench-800.webp": {
+    "width": 800,
+    "height": 800
+  },
+  "projects__archive-carton-shelving-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__blue-upright-wall-shelving-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__blue-upright-wall-shelving-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__carton-stockroom-shelving-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__carton-stockroom-shelving-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__consumables-stockroom-shelving-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__dark-wall-display-shelving-480.webp": {
+    "width": 480,
+    "height": 622
+  },
+  "projects__high-bay-aisle-and-mesh-guards-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__high-bay-aisle-and-mesh-guards-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__high-bay-mesh-end-panels-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__high-bay-mesh-end-panels-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__high-bay-racking-lanes-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__high-bay-racking-lanes-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__library-shelving-aisle-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__library-shelving-end-panels-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__mobile-archive-base-installation-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__mobile-archive-base-installation-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__mobile-archive-frame-assembly-480.webp": {
+    "width": 480,
+    "height": 360
+  },
+  "projects__mobile-archive-frame-assembly-800.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "projects__open-room-shelving-rows-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "projects__racking-components-before-assembly-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__selective-racking-side-bracing-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__selective-racking-upright-guards-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__spare-parts-stockroom-shelving-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__textile-roll-storage-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__white-shelving-beside-glass-door-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "projects__white-wall-display-shelving-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "selective-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "slotted-angle-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "slotted-angle-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "stacked-blue-bins-480.webp": {
+    "width": 480,
+    "height": 480
+  },
+  "steel-cabinet-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "steel-cabinet-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "steel-cabinet-layout-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "steel-cabinet-layout-800.webp": {
+    "width": 800,
+    "height": 534
+  },
+  "storage-bins-480.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "storage-bins-800.webp": {
+    "width": 800,
+    "height": 450
+  },
+  "supermarket-aisle-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "supermarket-aisle-800.webp": {
+    "width": 800,
+    "height": 533
+  },
+  "upper-level-shelving-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "upper-level-shelving-800.webp": {
+    "width": 800,
+    "height": 1067
+  },
+  "warehouse-aisle-480.webp": {
+    "width": 480,
+    "height": 640
+  },
+  "warehouse-home-480.webp": {
+    "width": 480,
+    "height": 270
+  },
+  "warehouse-home-800.webp": {
+    "width": 800,
+    "height": 450
+  },
+  "warehouse-mezzanine-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "warehouse-mezzanine-800.webp": {
+    "width": 800,
+    "height": 533
   }
 }
