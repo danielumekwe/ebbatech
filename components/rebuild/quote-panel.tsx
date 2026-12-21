@@ -13,7 +13,7 @@ export default function QuotePanel({ title, items, cta, href }: Props) {
           <li key={i}>{i}</li>
         ))}
       </ul>
-      <Link href={href} className="btn btn-dark">
+      <Link href={href} className="btn btn-orange">
         {cta}
       </Link>
       <a className="call-link" href={CONTACT.phoneHref}>
