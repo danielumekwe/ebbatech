@@ -1,6 +1,6 @@
 # Ebbatech Blog (WordPress theme)
 
-Blog theme that matches the Ebbatech Nigeria website: white pages, soft peach panels, charcoal lettering, coral buttons and rules, deep-coral accents, rounded cards, Poppins headings and Raleway body text (fonts are bundled, nothing loads from Google).
+Blog theme that matches the Ebbatech Nigeria website: white pages and heroes, soft peach panels, charcoal lettering, coral quote buttons, deep-coral accents, rounded cards (matches the client theme stylesheet), Poppins headings and Raleway body text (fonts are bundled, nothing loads from Google).
 
 ## Install
 1. WordPress admin → Appearance → Themes → Add New → Upload Theme → choose `ebbatech-blog.zip` → Activate.

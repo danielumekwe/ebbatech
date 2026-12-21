@@ -3,7 +3,7 @@ Theme Name: Ebbatech Blog
 Theme URI: https://ebbatech.com.ng
 Author: Ebbatech Nigeria Limited
 Description: Blog theme that matches the Ebbatech Nigeria website: white pages with soft peach panels, charcoal lettering, coral buttons and rules, rounded cards, Poppins headings and Raleway body text. Links back to the main site and has a Customizer panel for the site address and header button.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -28,7 +28,7 @@ Tags: blog, custom-logo, custom-menu, featured-images, threaded-comments, transl
   --rust:#9c3b26;
   --mist:#faf7f5;
   --peach:#fcece6;
-  --line:#ebe1db;
+  --line:#eaded8;
   --white:#fff;
   --radius:14px;
   --wrap:1180px;
@@ -63,8 +63,10 @@ p{margin:0 0 1.2em}
   text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s;
 }
 .btn:hover,.wp-block-button__link:hover,input[type=submit]:hover,.search-submit:hover,.comment-form .submit:hover{background:var(--orange-dark);border-color:var(--orange-dark);color:var(--ink)}
-.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn--ghost:hover{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.btn--ghost{background:#fff;color:var(--ink);border-color:#877b74}
+.btn--ghost:hover{background:var(--peach);border-color:#877b74;color:var(--ink)}
+.btn--dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn--dark:hover{background:#43403e;border-color:#43403e;color:#fff}
 .btn--light{background:#fff;color:var(--ink);border-color:#fff}
 .btn--light:hover{background:var(--mist);border-color:var(--mist);color:var(--ink)}
 
@@ -95,8 +97,8 @@ p{margin:0 0 1.2em}
   .site-nav .btn{margin-top:18px}
 }
 
-/* Hero band: soft peach with a coral rule */
-.hero-band{background:var(--peach);color:var(--text);padding:56px 0 60px;position:relative;border-bottom:3px solid var(--orange)}
+/* Hero band: white with a thin rule, as on the main site */
+.hero-band{background:#fff;color:var(--text);padding:56px 0 60px;position:relative;border-bottom:1px solid var(--line)}
 .hero-band .wrap{position:relative;z-index:1}
 .hero-band h1{color:var(--ink);font-size:clamp(2.2rem,1.2rem + 3vw,3.5rem);line-height:1.06;letter-spacing:-.05em;max-width:860px;margin-bottom:.4em;font-weight:700}
 .hero-band p{max-width:640px;color:var(--text);font-size:1.1rem;margin:0}
@@ -269,8 +271,8 @@ a.page-numbers:hover{background:var(--peach)}
 .empty .search-form{margin:28px 0}
 .empty__links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-/* Footer: warm off-white with a coral rule */
-.site-footer{background:var(--mist);color:var(--text);padding:56px 0 28px;font-size:15.5px;border-top:3px solid var(--orange)}
+/* Footer: warm off-white with a thin rule */
+.site-footer{background:var(--mist);color:var(--text);padding:56px 0 28px;font-size:15.5px;border-top:1px solid var(--line)}
 .site-footer a{color:var(--ink);text-decoration:none}
 .site-footer a:hover{color:var(--rust);text-decoration:underline}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
