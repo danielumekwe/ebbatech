@@ -92,7 +92,7 @@ for (const entry of entries) {
 if (errors.length) fail();
 
 // ---------------------------------------------------------------- site rules
-const { home, solutions, locations, about, projects, privacy, terms, cookies } = content;
+const { home, solutions, locations, about, projects, contact, caseStudies, buyerGuides, privacy, terms, cookies } = content;
 
 const SOLUTION_SLUGS = ["shelving-in-nigeria", "medium-duty-shelving", "slotted-angle-racks", "supermarket-shelving", "gondola-shelving", "mobile-archive-shelving", "warehouse-racking", "heavy-duty-pallet-racking", "cantilever-racking", "warehouse-mezzanine", "industrial-cabinets", "plastic-storage-bins", "warehouse-layout-design", "custom-steel-fabrication", "rack-installation"];
 const LOCATION_SLUGS = ["lagos", "ogun", "abuja", "port-harcourt", "kano", "ibadan", "onitsha-nnewi", "aba", "benin-city", "warri", "uyo", "enugu", "kaduna", "sokoto", "ilorin"];
@@ -108,6 +108,16 @@ locations.forEach((l, i) => {
 });
 if (about.path !== "/about/") errors.push("About page: page address must stay /about/.");
 if (projects.path !== "/projects/") errors.push("Projects page: page address must stay /projects/.");
+if (contact.path !== "/contact/") errors.push("Contact page: page address must stay /contact/.");
+const CASE_SLUGS = ["high-bay-warehouse-racking", "stockroom-steel-shelving", "mobile-archive-shelving-installation"];
+caseStudies.forEach((c, i) => {
+  if (c.slug !== CASE_SLUGS[i]) errors.push(`Case studies #${i + 1}: web address name must stay "${CASE_SLUGS[i]}".`);
+  if (c.path !== `/projects/${CASE_SLUGS[i]}/`) errors.push(`Case studies #${i + 1}: page address must stay "/projects/${CASE_SLUGS[i]}/".`);
+});
+buyerGuides.forEach((g, i) => {
+  if (!SOLUTION_SLUGS.includes(g.slug)) errors.push(`Buyer guides #${i + 1}: "${g.slug}" is not a product page.`);
+  for (const r of g.rows) if (r.cells.length !== g.columns.length) errors.push(`Buyer guides > ${g.title}: every table row needs ${g.columns.length} cells.`);
+});
 for (const [page, label, expected] of [[privacy, "Privacy Policy", "/privacy/"], [terms, "Terms of Service", "/terms/"], [cookies, "Cookie Policy", "/cookies/"]]) {
   if (page.path !== expected) errors.push(`${label}: page address must stay ${expected}.`);
 }
@@ -126,12 +136,13 @@ for (const interest of needed) {
 if (home.enquiry.options[0] !== "Choose an option") errors.push('Homepage > Enquiry form: the first service choice must stay "Choose an option".');
 
 // Links: internal links must point to one of the 33 pages (and a real section on it).
-const paths = new Set(["/", about.path, projects.path, privacy.path, terms.path, cookies.path, ...solutions.map((s) => s.path), ...locations.map((l) => l.path)]);
-const homeIds = new Set(["top", "main", "catalogue", "solution-pages", "finder", "services", "coverage", "locations", "enquiry"]);
+const paths = new Set(["/", about.path, projects.path, contact.path, ...caseStudies.map((c) => c.path), privacy.path, terms.path, cookies.path, ...solutions.map((s) => s.path), ...locations.map((l) => l.path)]);
+const homeIds = new Set(["top", "main", "catalogue", "solution-pages", "finder", "services", "coverage", "locations", "enquiry", "installations"]);
 const pageIds = (p) => {
   if (p === "/") return homeIds;
-  if (p === projects.path) return new Set(projects.galleries.map((g) => g.id));
-  if (solutions.some((s) => s.path === p)) return new Set(["product-gallery"]);
+  if (p === contact.path) return new Set(["enquiry"]);
+  if (p === projects.path) return new Set(["case-studies", ...projects.galleries.map((g) => g.id)]);
+  if (solutions.some((s) => s.path === p)) return new Set(["product-gallery", "buyer-guide", "case-study"]);
   return new Set();
 };
 const slugSet = (list) => new Set(list);
@@ -162,6 +173,8 @@ solutions.forEach((s) => walk(s, `Product and service pages > ${s.h1}`, s.path))
 locations.forEach((l) => walk(l, `Location pages > ${l.h1}`, l.path));
 walk(about, "About page", about.path);
 walk(projects, "Projects page", projects.path);
+walk(contact, "Contact page", contact.path);
+caseStudies.forEach((c) => walk(c, `Case studies > ${c.label}`, c.path));
 
 if (errors.length) fail();
 console.log(`Content check passed: ${entries.length} content files, ${paths.size} pages.`);

@@ -6,9 +6,11 @@ import RackFinder from "./rack-finder";
 import CoverageTabs from "./coverage-tabs";
 import EnquiryForm from "./enquiry-form";
 import JsonLd from "./json-ld";
+import CaseStudyCards from "./case-study-cards";
 import { FabricationLink, InstallationLink } from "./home-links";
 import { home } from "@/lib/rebuild/pages";
-import { CONTACT, COMPANY_NAME, SITE_URL, absoluteUrl, OG_IMAGE } from "@/lib/rebuild/site";
+import { CONTACT, SITE_URL } from "@/lib/rebuild/site";
+import { organizationNode } from "@/lib/rebuild/jsonld";
 
 const icons = {
   layout: (
@@ -36,7 +38,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 export default function HomeTemplate() {
-  const { hero, trust, catalogue, directory, finder, services, industries, coverage, enquiry } = home;
+  const { hero, showcase, trust, catalogue, directory, finder, services, industries, coverage, enquiry } = home;
   const [h1Main] = hero.h1.split(hero.h1Accent);
 
   return (
@@ -62,6 +64,21 @@ export default function HomeTemplate() {
             <SiteImage src={hero.image.src} alt={hero.image.alt} priority sizes="(max-width: 1020px) 100vw, 600px" />
             <figcaption className="caption-chip">{hero.image.caption}</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section id="installations" className="section showcase">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <Eyebrow>{showcase.eyebrow}</Eyebrow>
+              <h2>{showcase.h2}</h2>
+            </div>
+            <p>
+              {showcase.intro} <Link href={showcase.linkHref}>{showcase.linkLabel}</Link>.
+            </p>
+          </div>
+          <CaseStudyCards />
         </div>
       </section>
 
@@ -234,22 +251,7 @@ export default function HomeTemplate() {
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            {
-              "@type": ["Organization", "LocalBusiness"],
-              "@id": `${SITE_URL}/#organization`,
-              name: COMPANY_NAME,
-              alternateName: "Ebbatech",
-              url: `${SITE_URL}/`,
-              logo: absoluteUrl("/assets/logo.webp"),
-              image: absoluteUrl(OG_IMAGE),
-              telephone: "+2348034484931",
-              email: CONTACT.emailHello,
-              address: { "@type": "PostalAddress", addressLocality: "Ikeja", addressRegion: "Lagos", addressCountry: "NG" },
-              areaServed: { "@type": "Country", name: "Nigeria" },
-              contactPoint: [
-                { "@type": "ContactPoint", contactType: "sales", telephone: "+2348034484931", email: CONTACT.emailSales, areaServed: "NG", availableLanguage: "en" },
-              ],
-            },
+            organizationNode(),
             { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Ebbatech Nigeria", publisher: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-NG" },
           ],
         }}

@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "warehouse-racking",
+    "title": "Pallet racking layouts and what we need to quote",
+    "intro": "The right layout depends on how many different products you hold, how fast they move and how much floor you have.",
+    "columns": [],
+    "rows": [],
+    "lists": [
+      {
+        "heading": "Layouts available",
+        "items": [
+          "Selective pallet racking: direct access to every pallet.",
+          "Drive-in and deep-lane racking: dense storage for repeat stock held in lanes.",
+          "Cantilever racking: long and bulky goods such as pipes and timber.",
+          "Pallet flow and shuttle systems for high-volume lanes."
+        ]
+      },
+      {
+        "heading": "What we need for a pallet racking quote",
+        "items": [
+          "Warehouse length, width and clear height, with door, column and sprinkler positions.",
+          "Pallet size and loaded weight, and how many pallets you hold per product line.",
+          "Forklift or reach truck type and the aisle width it needs.",
+          "How you receive and dispatch stock: first-in first-out, mixed pallets or full lanes.",
+          "Floor condition and the delivery address."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "heavy-duty-pallet-racking",
+    "title": "Heavy duty pallet racking: details for a quote",
+    "intro": "A pallet racking quote is only as good as the load and site details behind it.",
+    "columns": [],
+    "rows": [],
+    "lists": [
+      {
+        "heading": "What we need for a pallet racking quote",
+        "items": [
+          "Warehouse length, width and clear height, with door, column and sprinkler positions.",
+          "Pallet size and loaded weight, and how many pallets you hold per product line.",
+          "Forklift or reach truck type and the aisle width it needs.",
+          "How you receive and dispatch stock: first-in first-out, mixed pallets or full lanes.",
+          "Floor condition and the delivery address."
+        ]
+      },
+      {
+        "heading": "Layouts we can plan",
+        "items": [
+          "Single-depth selective racking for direct pallet access.",
+          "Back-to-back rows to save aisles.",
+          "Drive-in racking where the same product fills each lane."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "medium-duty-shelving",
+    "title": "Medium duty shelving: applications and what to specify",
+    "intro": "Medium duty shelving suits stock picked by hand: cartons, tools, spare parts and workshop supplies.",
+    "columns": [],
+    "rows": [],
+    "lists": [
+      {
+        "heading": "Typical applications",
+        "items": [
+          "Stockrooms and storerooms.",
+          "Workshops and maintenance stores.",
+          "Carton and packaged-goods storage.",
+          "Spare parts and consumables."
+        ]
+      },
+      {
+        "heading": "What to tell us",
+        "items": [
+          "Bay width, depth and overall height you need.",
+          "How many shelf levels and the heaviest item on a shelf.",
+          "Single-sided against a wall, or back-to-back in the room.",
+          "Room dimensions, door width and where stock is picked from."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "slotted-angle-racks",
+    "title": "Slotted angle racks: applications and what to specify",
+    "intro": "Bolted slotted angle racks are easy to adapt, extend and relocate.",
+    "columns": [],
+    "rows": [],
+    "lists": [
+      {
+        "heading": "Typical applications",
+        "items": [
+          "Offices and filing areas.",
+          "Workshops and tool stores.",
+          "Archives and records rooms.",
+          "Small stockrooms."
+        ]
+      },
+      {
+        "heading": "What to tell us",
+        "items": [
+          "Overall bay size and number of shelf levels.",
+          "What you store and the weight per shelf.",
+          "Whether you expect to extend or move the racks later.",
+          "Room dimensions."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "supermarket-shelving",
+    "title": "Supermarket shelving layouts compared",
+    "intro": "Most shops combine three fixtures. Each does a different job on the shop floor.",
+    "columns": [
+      "Fixture",
+      "Where it goes",
+      "Shelf faces",
+      "Best for"
+    ],
+    "rows": [
+      {
+        "cells": [
+          "Wall bay",
+          "Along the perimeter walls",
+          "One",
+          "Bulk and back-up stock on show"
+        ]
+      },
+      {
+        "cells": [
+          "Double-sided aisle unit",
+          "Centre of the shop",
+          "Two",
+          "Main aisles and category blocks"
+        ]
+      },
+      {
+        "cells": [
+          "End display",
+          "End of an aisle run",
+          "One or more",
+          "Promotions and impulse items"
+        ]
+      }
+    ],
+    "lists": [
+      {
+        "heading": "What to send for a store layout",
+        "items": [
+          "Floor plan or measured length, width and height of the sales area.",
+          "Door, window, counter and pillar positions.",
+          "Product categories and the largest items on display.",
+          "Whether the aisles are for trolleys, baskets or both."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "gondola-shelving",
+    "title": "Gondola configurations compared",
+    "intro": "Gondola shelving is built from a few units that combine into most shop layouts.",
+    "columns": [
+      "Configuration",
+      "Where it goes",
+      "Shelf faces",
+      "Best for"
+    ],
+    "rows": [
+      {
+        "cells": [
+          "Single-sided gondola",
+          "Against a wall",
+          "One",
+          "Perimeter walls and narrow shops"
+        ]
+      },
+      {
+        "cells": [
+          "Double-sided gondola",
+          "Centre aisles",
+          "Two",
+          "Open floor areas"
+        ]
+      },
+      {
+        "cells": [
+          "End display",
+          "Aisle ends",
+          "One or more",
+          "Promotions"
+        ]
+      }
+    ],
+    "lists": [
+      {
+        "heading": "What to send for a layout",
+        "items": [
+          "Measured shop dimensions and door positions.",
+          "Number of aisles you want and the width customers need.",
+          "Products and their largest sizes.",
+          "Any promotional or end-display requirements."
+        ]
+      }
+    ]
+  }
+]

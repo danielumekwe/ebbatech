@@ -1,0 +1,42 @@
+{
+  "path": "/contact/",
+  "title": "Contact Ebbatech Nigeria | Racking and Shelving in Ikeja, Lagos",
+  "description": "Contact Ebbatech Nigeria in Ikeja, Lagos. Call or WhatsApp +234 803 448 4931, email sales for quotes and BOQs, or visit our showroom for racking and shelving.",
+  "h1": "Contact Ebbatech Nigeria",
+  "intro": "Call, WhatsApp or email us about racking, shelving and storage. Send your BOQ or drawings and we will prepare a quotation.",
+  "cta": "Request a Free Quotation",
+  "phoneTitle": "WhatsApp and phone",
+  "phoneText": "Speak to the team about products, site visits and quotations.",
+  "generalTitle": "General enquiries",
+  "generalText": "Questions about products, services or an existing order.",
+  "salesTitle": "Quotes and BOQs",
+  "salesText": "Send your bill of quantities, drawings or room dimensions for a quotation.",
+  "boqLabel": "Email your BOQ or drawings",
+  "showroomTitle": "Showroom",
+  "showroomText": "Visit us in Ikeja to see products and talk through your project.",
+  "directionsLabel": "Get directions on Google Maps",
+  "hoursTitle": "Opening hours",
+  "hoursText": "",
+  "formEyebrow": "Project enquiries",
+  "formTitle": "Tell us about your space",
+  "formText": "Share your location, room dimensions and what you need to store. Check the message, then send it on WhatsApp. Nothing is sent until you choose to.",
+  "relatedTitle": "Before you get in touch",
+  "related": [
+    {
+      "label": "Browse the product catalogue",
+      "href": "/#catalogue"
+    },
+    {
+      "label": "Use the Rack Finder",
+      "href": "/#finder"
+    },
+    {
+      "label": "See our projects",
+      "href": "/projects/"
+    },
+    {
+      "label": "Shelving and warehouse racking in Lagos",
+      "href": "/locations/lagos/"
+    }
+  ]
+}

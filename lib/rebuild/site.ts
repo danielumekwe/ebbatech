@@ -12,6 +12,12 @@ export const CONTACT = {
   emailHello: "hello@ebbatech.com.ng",
   emailSales: "sales@ebbatech.com.ng",
   address: "Ikeja, Lagos, Nigeria",
+  streetAddress: "35 Alhaja Kofoworola Crescent, off Awolowo Way",
+  fullAddress: "35 Alhaja Kofoworola Crescent, off Awolowo Way, Ikeja, Lagos, Nigeria",
+  // TODO(business): replace with the verified Google Maps listing link once confirmed. This is an address search.
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=35+Alhaja+Kofoworola+Crescent+Awolowo+Way+Ikeja+Lagos+Nigeria",
+  boqMailto: "mailto:sales@ebbatech.com.ng?subject=BOQ%20or%20drawings%20for%20a%20quotation",
+  whatsappHref: "https://wa.me/2348034484931",
 } as const;
 
 export const OG_IMAGE = "/assets/warehouse-home.webp";

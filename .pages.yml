@@ -880,6 +880,48 @@
                   "required": true
                 }
               ]
+            },
+            {
+              "name": "showcase",
+              "label": "Showcase",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "eyebrow",
+                  "label": "Small label above heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "h2",
+                  "label": "Section heading (H2)",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "intro",
+                  "label": "Introduction",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "linkLabel",
+                  "label": "Link Label",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "linkHref",
+                  "label": "Link Href",
+                  "type": "string",
+                  "required": true,
+                  "pattern": {
+                    "regex": "^(/|#|mailto:|tel:|https://)",
+                    "message": "Use a page on this site (starting with / or #), a mailto: or tel: link, or a full https:// address."
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1763,6 +1805,537 @@
               }
             }
           ]
+        },
+        {
+          "name": "contact",
+          "label": "Contact page",
+          "type": "file",
+          "format": "json",
+          "path": "content/rebuild/contact.json",
+          "operations": {
+            "create": false,
+            "delete": false
+          },
+          "fields": [
+            {
+              "name": "path",
+              "label": "Page address",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is the page address."
+            },
+            {
+              "name": "title",
+              "label": "Page title (browser tab and Google)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Page description (Google)",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "h1",
+              "label": "Main heading (H1)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "cta",
+              "label": "Button text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "phoneTitle",
+              "label": "Phone Title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "phoneText",
+              "label": "Phone Text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "generalTitle",
+              "label": "General Title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "generalText",
+              "label": "General Text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "salesTitle",
+              "label": "Sales Title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "salesText",
+              "label": "Sales Text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "boqLabel",
+              "label": "Email BOQ link text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "showroomTitle",
+              "label": "Showroom Title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "showroomText",
+              "label": "Showroom Text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "directionsLabel",
+              "label": "Directions Label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "hoursTitle",
+              "label": "Hours Title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "hoursText",
+              "label": "Opening hours (leave empty until confirmed)",
+              "type": "string"
+            },
+            {
+              "name": "formEyebrow",
+              "label": "Form Eyebrow",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "formTitle",
+              "label": "Form Title",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "formText",
+              "label": "Form Text",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "relatedTitle",
+              "label": "Related links heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "related",
+              "label": "Related",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Label",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "href",
+                  "label": "Link",
+                  "type": "string",
+                  "required": true,
+                  "pattern": {
+                    "regex": "^(/|#|mailto:|tel:|https://)",
+                    "message": "Use a page on this site (starting with / or #), a mailto: or tel: link, or a full https:// address."
+                  }
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{label}"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "caseStudies",
+          "label": "Case studies (3)",
+          "type": "file",
+          "format": "json",
+          "path": "content/rebuild/case-studies.json",
+          "operations": {
+            "create": false,
+            "delete": false
+          },
+          "fields": [
+            {
+              "name": "slug",
+              "label": "Web address name",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is part of the page address."
+            },
+            {
+              "name": "path",
+              "label": "Page address",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is the page address."
+            },
+            {
+              "name": "title",
+              "label": "Page title (browser tab and Google)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "description",
+              "label": "Page description (Google)",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "h1",
+              "label": "Main heading (H1)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "summary",
+              "label": "Short summary (cards)",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "cta",
+              "label": "Button text",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "heroImage",
+              "label": "Hero image",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Image file",
+                  "type": "image",
+                  "required": true,
+                  "options": {
+                    "media": "images"
+                  },
+                  "description": "Original image. Pick one from the Site images folder."
+                },
+                {
+                  "name": "alt",
+                  "label": "Image description (alt text)",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "caption",
+                  "label": "Caption",
+                  "type": "string",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "requirementTitle",
+              "label": "Storage requirement heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "requirement",
+              "label": "Storage requirement text",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "showsTitle",
+              "label": "What the photographs show: heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "shows",
+              "label": "What the photographs show",
+              "type": "string",
+              "required": true,
+              "list": true
+            },
+            {
+              "name": "galleryTitle",
+              "label": "Gallery heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "gallery",
+              "label": "Gallery",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Image file",
+                  "type": "image",
+                  "required": true,
+                  "options": {
+                    "media": "images"
+                  },
+                  "description": "Original image. Pick one from the Site images folder."
+                },
+                {
+                  "name": "alt",
+                  "label": "Image description (alt text)",
+                  "type": "text",
+                  "required": true
+                },
+                {
+                  "name": "caption",
+                  "label": "Caption",
+                  "type": "string",
+                  "required": true
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{caption}"
+                }
+              }
+            },
+            {
+              "name": "outcomeTitle",
+              "label": "Outcome heading",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "outcome",
+              "label": "Outcome text",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "solution",
+              "label": "Solution",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Label",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "href",
+                  "label": "Link",
+                  "type": "string",
+                  "required": true,
+                  "pattern": {
+                    "regex": "^(/|#|mailto:|tel:|https://)",
+                    "message": "Use a page on this site (starting with / or #), a mailto: or tel: link, or a full https:// address."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "alsoLinks",
+              "label": "Also see links",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Label",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "href",
+                  "label": "Link",
+                  "type": "string",
+                  "required": true,
+                  "pattern": {
+                    "regex": "^(/|#|mailto:|tel:|https://)",
+                    "message": "Use a page on this site (starting with / or #), a mailto: or tel: link, or a full https:// address."
+                  }
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{label}"
+                }
+              }
+            },
+            {
+              "name": "guide",
+              "label": "Blog guide link",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Label",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "href",
+                  "label": "Link",
+                  "type": "string",
+                  "required": true,
+                  "pattern": {
+                    "regex": "^(/|#|mailto:|tel:|https://)",
+                    "message": "Use a page on this site (starting with / or #), a mailto: or tel: link, or a full https:// address."
+                  }
+                }
+              ]
+            }
+          ],
+          "list": {
+            "min": 3,
+            "max": 3,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{h1}"
+            }
+          }
+        },
+        {
+          "name": "buyerGuides",
+          "label": "Buyer guides on product pages (6)",
+          "type": "file",
+          "format": "json",
+          "path": "content/rebuild/buyer-guides.json",
+          "operations": {
+            "create": false,
+            "delete": false
+          },
+          "fields": [
+            {
+              "name": "slug",
+              "label": "Web address name",
+              "type": "string",
+              "required": true,
+              "description": "Do not change. It is part of the page address."
+            },
+            {
+              "name": "title",
+              "label": "Page title (browser tab and Google)",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "intro",
+              "label": "Introduction",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "columns",
+              "label": "Table column headings",
+              "type": "string",
+              "list": true
+            },
+            {
+              "name": "rows",
+              "label": "Table rows",
+              "type": "object",
+              "fields": [
+                {
+                  "name": "cells",
+                  "label": "Cells (first is the row heading)",
+                  "type": "string",
+                  "required": true,
+                  "list": true
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{cells}"
+                }
+              }
+            },
+            {
+              "name": "lists",
+              "label": "Lists",
+              "type": "object",
+              "required": true,
+              "fields": [
+                {
+                  "name": "heading",
+                  "label": "Heading",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "items",
+                  "label": "Items",
+                  "type": "string",
+                  "required": true,
+                  "list": true
+                }
+              ],
+              "list": {
+                "collapsible": {
+                  "collapsed": true,
+                  "summary": "{heading}"
+                }
+              }
+            }
+          ],
+          "list": {
+            "min": 6,
+            "max": 6,
+            "collapsible": {
+              "collapsed": true,
+              "summary": "{title}"
+            }
+          }
         }
       ]
     },

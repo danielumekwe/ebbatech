@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { home } from "@/lib/rebuild/pages";
 import { ENQUIRE_EVENT, type EnquireDetail } from "@/lib/rebuild/enquiry-bus";
+import { CONTACT } from "@/lib/rebuild/site";
 import { MARKET_LOCATION, SOLUTION_SOURCE, makeDraft, whatsappUrl } from "@/lib/rebuild/catalogue";
 
 const e = home.enquiry;
@@ -136,9 +137,14 @@ export default function EnquiryForm() {
           <textarea id="f-details" name="details" rows={4} placeholder="What are you storing? How much space is available?" required value={details} onChange={(x) => setDetails(x.target.value)} />
         </div>
         <p className="form-note">{e.note}</p>
-        <button type="submit" className="btn btn-dark">
-          {e.preview}
-        </button>
+        <div className="form-actions">
+          <button type="submit" className="btn btn-dark">
+            {e.preview}
+          </button>
+          <a className="text-link" href={CONTACT.boqMailto}>
+            Email your BOQ or drawings
+          </a>
+        </div>
       </form>
 
       <section id="message-panel" className="card form-card message-panel" hidden={!panelOpen} aria-labelledby="message-title">
@@ -163,6 +169,9 @@ export default function EnquiryForm() {
           <button type="button" id="copy-message" className="btn btn-outline" onClick={copy}>
             {e.copy}
           </button>
+          <a className="text-link" href={CONTACT.boqMailto}>
+            Email your BOQ or drawings
+          </a>
         </div>
         <p id="message-status" className="status-text" role="status" aria-live="polite">
           {status}

@@ -11,7 +11,7 @@ const LABELS = {
   h2Lines: "Heading lines", seo: "Search results (SEO)", cta: "Button text", src: "Image file", alt: "Image description (alt text)",
   href: "Link", q: "Question", a: "Answer", faqs: "Frequently asked questions", faqTitle: "FAQ heading", relatedTitle: "Related links heading",
   quoteTitle: "Quote panel heading", quoteChecklist: "Quote checklist", guidanceTitle: "Guidance heading", guidance: "Guidance items",
-  galleryTitle: "Gallery heading", prepareTitle: "Preparation heading", storageTitle: "Storage heading", deliveryTitle: "Delivery card heading",
+  galleryTitle: "Gallery heading", requirementTitle: "Storage requirement heading", requirement: "Storage requirement text", showsTitle: "What the photographs show: heading", shows: "What the photographs show", outcomeTitle: "Outcome heading", outcome: "Outcome text", alsoLinks: "Also see links", guide: "Blog guide link", summary: "Short summary (cards)", hoursText: "Opening hours (leave empty until confirmed)", boqLabel: "Email BOQ link text", columns: "Table column headings", rows: "Table rows", cells: "Cells (first is the row heading)", lists: "Lists", items: "Items", prepareTitle: "Preparation heading", storageTitle: "Storage heading", deliveryTitle: "Delivery card heading",
   deliveryText: "Delivery card text", installLink: "Installation link", heroImage: "Hero image", intro: "Introduction", lead: "Lead paragraph",
   eyebrow: "Small label above heading", slug: "Web address name", path: "Page address", kind: "Page type", title: "Page title (browser tab and Google)",
   description: "Page description (Google)", icon: "Icon name", galleryNote: "Gallery note", galleryLink: "Gallery link",
@@ -34,7 +34,7 @@ function field(name, samples) {
   const present = samples.filter((v) => v !== undefined);
   const sample = present.find((v) => v !== "" && v !== null) ?? present[0];
   const f = { name, label: human(name), type: "string" };
-  const optional = present.length < samples.length || present.every((v) => v === "" || (Array.isArray(v) && v.length === 0));
+  const optional = present.length < samples.length || present.every((v) => v === "" || (Array.isArray(v) && v.length === 0)) || present.some((v) => Array.isArray(v) && v.length === 0);
   if (!optional) f.required = true;
   if (NO_TOUCH[name]) f.description = NO_TOUCH[name];
 
@@ -103,6 +103,9 @@ const config = {
         entry("locations", "Location pages (15)", "locations", read("locations")),
         entry("about", "About page", "about", read("about")),
         entry("projects", "Projects page", "projects", read("projects")),
+        entry("contact", "Contact page", "contact", read("contact")),
+        entry("caseStudies", "Case studies (3)", "case-studies", read("case-studies")),
+        entry("buyerGuides", "Buyer guides on product pages (6)", "buyer-guides", read("buyer-guides")),
       ],
     },
     {

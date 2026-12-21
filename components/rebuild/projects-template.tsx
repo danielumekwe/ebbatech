@@ -3,6 +3,7 @@ import HeroBand from "./hero-band";
 import PhotoGrid from "./photo-grid";
 import RelatedLinks from "./related-links";
 import PageShell from "./page-shell";
+import CaseStudyCards from "./case-study-cards";
 import { projects } from "@/lib/rebuild/pages";
 
 export default function ProjectsTemplate() {
@@ -19,6 +20,12 @@ export default function ProjectsTemplate() {
           ))}
         </ul>
       </div>
+      <section id="case-studies" className="section section-tight-top">
+        <div className="wrap">
+          <h2>Case studies</h2>
+          <CaseStudyCards />
+        </div>
+      </section>
       {projects.galleries.map((g) => (
         <section key={g.id} id={g.id} className="wrap project-gallery">
           <h2>{g.title}</h2>

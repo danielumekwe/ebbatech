@@ -47,6 +47,9 @@ export default function Header({ quoteHref = "/#enquiry" }: { quoteHref?: string
           <a href={BLOG_URL} onClick={() => setOpen(false)}>
             Blog
           </a>
+          <Link href="/contact/" onClick={() => setOpen(false)}>
+            Contact
+          </Link>
           <Link href={quoteHref} className="btn btn-dark" onClick={() => setOpen(false)}>
             Request a Quote
           </Link>

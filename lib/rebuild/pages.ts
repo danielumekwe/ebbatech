@@ -1,6 +1,9 @@
 import solutionsJson from "@/content/rebuild/solutions.json";
 import locationsJson from "@/content/rebuild/locations.json";
 import aboutJson from "@/content/rebuild/about.json";
+import contactJson from "@/content/rebuild/contact.json";
+import caseStudiesJson from "@/content/rebuild/case-studies.json";
+import buyerGuidesJson from "@/content/rebuild/buyer-guides.json";
 import projectsJson from "@/content/rebuild/projects.json";
 import homeJson from "@/content/rebuild/home.json";
 import privacyJson from "@/content/rebuild/privacy.json";
@@ -75,11 +78,30 @@ export type Legal = {
 
 export const legalPages = { privacy: privacyJson, terms: termsJson, cookies: cookiesJson } as Record<"privacy" | "terms" | "cookies", Legal>;
 
+export type Contact = typeof contactJson;
+export type CaseStudy = {
+  slug: string; path: string; title: string; description: string; label: string; h1: string; summary: string; intro: string; cta: string;
+  heroImage: Img; requirementTitle: string; requirement: string; showsTitle: string; shows: string[];
+  galleryTitle: string; gallery: Img[]; outcomeTitle: string; outcome: string;
+  solution: Link; alsoLinks: Link[]; guide?: Link;
+};
+export type BuyerGuide = {
+  slug: string; title: string; intro: string; columns: string[]; rows: { cells: string[] }[];
+  lists: { heading: string; items: string[] }[];
+};
+
 export const solutions = solutionsJson as Solution[];
 export const locations = locationsJson as Location[];
 export const about = aboutJson as About;
 export const projects = projectsJson as Projects;
 export const home = homeJson;
+export const contact = contactJson;
+export const caseStudies = caseStudiesJson as CaseStudy[];
+export const buyerGuides = buyerGuidesJson as BuyerGuide[];
+export const caseStudyBySlug = (slug: string) => caseStudies.find((c) => c.slug === slug);
+export const caseStudyForSolution = (slug: string) =>
+  caseStudies.find((c) => c.solution.href === `/${slug}/`) ?? (slug === "heavy-duty-pallet-racking" ? caseStudyBySlug("high-bay-warehouse-racking") : undefined);
+export const buyerGuideFor = (slug: string) => buyerGuides.find((g) => g.slug === slug);
 
 export const solutionBySlug = (slug: string) => solutions.find((s) => s.slug === slug);
 export const locationBySlug = (slug: string) => locations.find((l) => l.slug === slug);
@@ -91,6 +113,8 @@ export const allPaths = (): string[] => [
   "/",
   about.path,
   projects.path,
+  contact.path,
+  ...caseStudies.map((c) => c.path),
   ...solutions.map((s) => s.path),
   ...locations.map((l) => l.path),
   ...Object.values(legalPages).map((l) => l.path),

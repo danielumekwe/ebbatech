@@ -6,8 +6,12 @@ import FaqList from "./faq-list";
 import RelatedLinks from "./related-links";
 import PageShell from "./page-shell";
 import JsonLd from "./json-ld";
+import BuyerGuide from "./buyer-guide";
+import SiteImage from "./site-image";
+import Link from "next/link";
 import { absoluteUrl } from "@/lib/rebuild/site";
-import type { Solution } from "@/lib/rebuild/pages";
+import { GUIDES, GUIDES_BY_SOLUTION } from "@/lib/rebuild/blog";
+import { buyerGuideFor, caseStudyForSolution, type Solution } from "@/lib/rebuild/pages";
 
 const BREADCRUMB_LABEL: Record<string, string> = {
   "shelving-in-nigeria": "Shelving in Nigeria",
@@ -31,6 +35,9 @@ const BREADCRUMB_LABEL: Record<string, string> = {
 export default function SolutionTemplate({ s }: { s: Solution }) {
   const quoteHref = `/?solution=${s.slug}#enquiry`;
   const crumb = BREADCRUMB_LABEL[s.slug];
+  const guide = buyerGuideFor(s.slug);
+  const study = caseStudyForSolution(s.slug);
+  const reads = (GUIDES_BY_SOLUTION[s.slug] ?? []).map((k) => GUIDES[k]);
   return (
     <PageShell quoteHref={quoteHref}>
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Solutions", href: "/#solution-pages" }, { label: crumb }]} />
@@ -62,13 +69,40 @@ export default function SolutionTemplate({ s }: { s: Solution }) {
         </section>
       )}
 
+      {guide && <BuyerGuide g={guide} />}
+
+      {study && (
+        <section id="case-study" className="section">
+          <div className="wrap case-feature">
+            <Link href={study.path} className="case-feature-media" tabIndex={-1} aria-hidden="true">
+              <SiteImage src={study.heroImage.src} alt="" sizes="(max-width: 800px) 100vw, 480px" />
+            </Link>
+            <div>
+              <p className="eyebrow">Installed project</p>
+              <h2>{study.label}</h2>
+              <p>{study.summary}</p>
+              <Link href={study.path} className="btn btn-outline">
+                Read the case study
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section section-mist">
         <div className="wrap split">
           <div>
             <h2>{s.faqTitle}</h2>
             <FaqList faqs={s.faqs} />
           </div>
-          <RelatedLinks title={s.relatedTitle} links={s.related} />
+          <RelatedLinks
+            title={s.relatedTitle}
+            links={[
+              ...s.related,
+              ...(study ? [{ label: study.label + " (case study)", href: study.path }] : []),
+              ...reads,
+            ]}
+          />
         </div>
       </section>
 
