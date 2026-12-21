@@ -44,7 +44,7 @@ export default function CaseStudyTemplate({ c }: { c: CaseStudy }) {
                 </li>
               )}
             </ul>
-            <Link href={quoteHref} className="btn btn-dark">
+            <Link href={quoteHref} className="btn btn-orange">
               {c.cta}
             </Link>
           </aside>
