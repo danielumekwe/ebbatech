@@ -17,6 +17,7 @@
 <a class="skip-link" href="#content"><?php esc_html_e( 'Skip to main content', 'ebbatech-blog' ); ?></a>
 
 <?php if ( ! ebba_elementor_location( 'header' ) ) : ?>
+<div class="main-site-bar"><div class="wrap"><span><?php esc_html_e( 'Ebbatech Nigeria Limited: racking, shelving and storage solutions', 'ebbatech-blog' ); ?></span><a href="<?php echo esc_url( ebba_main_url( '/' ) ); ?>"><?php esc_html_e( 'Visit the main website', 'ebbatech-blog' ); ?> &rarr;</a></div></div>
 <header class="site-header">
 	<div class="wrap site-header__bar">
 		<a class="site-brand" href="<?php echo esc_url( ebba_main_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Ebbatech Nigeria Limited, main website', 'ebbatech-blog' ); ?>">

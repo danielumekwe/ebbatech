@@ -8,9 +8,11 @@ $feature = ! empty( $args['feature'] );
 $cat     = ebba_primary_category();
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'card' . ( $feature ? ' card--feature' : '' ) ); ?>>
-	<a class="card__media<?php echo has_post_thumbnail() ? '' : ' card__media--empty'; ?>" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+	<a class="card__media<?php echo ( has_post_thumbnail() || ebba_card_image_url() ) ? '' : ' card__media--empty'; ?>" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 		<?php if ( has_post_thumbnail() ) : ?>
 			<?php the_post_thumbnail( $feature ? 'large' : 'medium_large', array( 'alt' => '' ) ); ?>
+		<?php elseif ( ebba_card_image_url() ) : ?>
+			<img src="<?php echo esc_url( ebba_card_image_url() ); ?>" alt="" loading="lazy" decoding="async">
 		<?php else : ?>
 			<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/mark.png' ); ?>" alt="" width="46" height="46">
 		<?php endif; ?>
