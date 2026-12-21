@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'EBBA_VERSION', wp_get_theme()->get( 'Version' ) );
 
+require get_template_directory() . '/inc/starter-content.php';
+
 /**
  * URL on the main Ebbatech website (the Next.js site). Set in Appearance > Customize > Ebbatech site.
  */
@@ -208,8 +210,9 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-color-palette', array(
 		array( 'name' => __( 'Ebbatech green', 'ebbatech-blog' ), 'slug' => 'ebba-green', 'color' => '#1a4331' ),
 		array( 'name' => __( 'Ebbatech orange', 'ebbatech-blog' ), 'slug' => 'ebba-orange', 'color' => '#ee6e4c' ),
-		array( 'name' => __( 'Deep green', 'ebbatech-blog' ), 'slug' => 'ebba-deep', 'color' => '#112f23' ),
-		array( 'name' => __( 'Mist', 'ebbatech-blog' ), 'slug' => 'ebba-mist', 'color' => '#f2f5f1' ),
+		array( 'name' => __( 'Charcoal', 'ebbatech-blog' ), 'slug' => 'ebba-charcoal', 'color' => '#262626' ),
+		array( 'name' => __( 'Soft peach', 'ebbatech-blog' ), 'slug' => 'ebba-peach', 'color' => '#fcece6' ),
+		array( 'name' => __( 'Warm off-white', 'ebbatech-blog' ), 'slug' => 'ebba-mist', 'color' => '#faf7f5' ),
 		array( 'name' => __( 'White', 'ebbatech-blog' ), 'slug' => 'white', 'color' => '#ffffff' ),
 	) );
 } );

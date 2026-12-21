@@ -6,14 +6,14 @@
   "hero": {
     "h1": "Shelving, Warehouse Racking and Storage Solutions in Nigeria",
     "h1Accent": "in Nigeria",
-    "lead": "Ebbatech Nigeria Limited provides shelving, warehouse racking and customised industrial storage solutions. Based in Lagos, Nigeria, we deliver and install nationwide.",
+    "lead": "Ebbatech Nigeria designs, supplies and installs warehouse racking and steel shelving. Based in Ikeja, Lagos, we serve businesses and institutions across Nigeria.",
     "primary": {
       "label": "Request a Free Quotation",
       "href": "#enquiry"
     },
     "secondary": {
-      "label": "Explore Products & Services",
-      "href": "#solution-pages"
+      "label": "View Our Projects",
+      "href": "/projects/"
     },
     "image": {
       "src": "/assets/warehouse-home.webp",
@@ -432,5 +432,12 @@
     "panelNote": "Continuing opens WhatsApp with this draft. Use WhatsApp’s Send button when you’re ready.",
     "continue": "Continue to WhatsApp",
     "copy": "Copy Message"
+  },
+  "showcase": {
+    "eyebrow": "Installed projects",
+    "h2": "Three installations, in the photographs",
+    "intro": "Real Ebbatech installations: warehouse racking, stockroom shelving and archive storage.",
+    "linkLabel": "See all projects",
+    "linkHref": "/projects/"
   }
 }

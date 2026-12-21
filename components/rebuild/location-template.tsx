@@ -5,7 +5,8 @@ import QuotePanel from "./quote-panel";
 import RelatedLinks from "./related-links";
 import PageShell from "./page-shell";
 import JsonLd from "./json-ld";
-import { absoluteUrl } from "@/lib/rebuild/site";
+import { CONTACT, absoluteUrl } from "@/lib/rebuild/site";
+import { organizationNode } from "@/lib/rebuild/jsonld";
 import type { Location } from "@/lib/rebuild/pages";
 
 // Breadcrumb city labels as printed on the live pages ("Home / Service areas / <City>").
@@ -52,6 +53,36 @@ export default function LocationTemplate({ l }: { l: Location }) {
         </div>
       </section>
 
+      {l.slug === "lagos" && (
+        <section id="showroom" className="section section-peach">
+          <div className="wrap split" data-track="lagos_showroom">
+            <div>
+              <h2>Visit our Ikeja showroom</h2>
+              <p>
+                Our showroom is in Ikeja, close to the commercial centre of Lagos. Call ahead so we can have the products you want to see ready.
+              </p>
+              <address className="contact-address">{CONTACT.fullAddress}</address>
+              <p className="hero-actions">
+                <a href={CONTACT.mapsUrl} className="btn btn-orange" target="_blank" rel="noopener noreferrer">
+                  Get directions on Google Maps
+                </a>
+                <Link href="/contact/" className="btn btn-outline">
+                  Contact page
+                </Link>
+              </p>
+            </div>
+            <div className="quote-panel">
+              <h2>Contact</h2>
+              <p className="contact-lines">
+                <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+                <a href={`mailto:${CONTACT.emailHello}`}>{CONTACT.emailHello}</a>
+                <a href={`mailto:${CONTACT.emailSales}`}>{CONTACT.emailSales}</a>
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section section-mist">
         <div className="wrap split">
           <div>
@@ -69,6 +100,7 @@ export default function LocationTemplate({ l }: { l: Location }) {
         </div>
       </section>
 
+      {l.slug === "lagos" && <JsonLd data={{ "@context": "https://schema.org", ...organizationNode() }} />}
       <JsonLd
         data={{
           "@context": "https://schema.org",

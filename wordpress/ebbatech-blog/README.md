@@ -1,12 +1,15 @@
 # Ebbatech Blog (WordPress theme)
 
-Blog theme that matches the Ebbatech Nigeria website: white header, green hero bands, orange call-to-action buttons, rust category labels, rounded cards, Poppins headings and Raleway body text (fonts are bundled, nothing loads from Google).
+Blog theme that matches the Ebbatech Nigeria website: white pages, soft peach panels, charcoal lettering, coral buttons and rules, deep-coral accents, rounded cards, Poppins headings and Raleway body text (fonts are bundled, nothing loads from Google).
 
 ## Install
 1. WordPress admin → Appearance → Themes → Add New → Upload Theme → choose `ebbatech-blog.zip` → Activate.
 2. Settings → Reading → "Your homepage displays": choose *Your latest posts* (blog at the root, e.g. `blog.ebbatech.com.ng`) or a static page with a *Posts page* selected (blog at `/blog/`).
 3. Appearance → Customize → **Ebbatech site**: set the main website address (default `https://ebbatech.com.ng`), the header button text, and optionally the blog heading and introduction.
 4. Appearance → Menus (optional): assign a menu to *Header menu* / *Footer menu*. With no menu assigned, the header shows Catalogue, Rack Finder, Services, Projects, Coverage and Blog, linking back to the main site.
+
+## Launch content
+On activation the theme creates the three launch guides (matched by slug, so it never duplicates), removes the untouched WordPress sample post "Hello world!" and its sample comment, and redirects the old `/hello-world/` address to the blog landing page. To run it by hand: `wp eval 'ebba_seed_content();'`. Card images come from the post's featured image, or from the `ebba_card_image` custom field (the guides use original photographs served from the main site). The guide text is in `inc/articles/`; have it checked for technical accuracy before relying on it.
 
 ## Elementor
 - Works with Elementor and Elementor Pro. Pages built with Elementor drop the theme hero and spacing so they use the full width.

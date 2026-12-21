@@ -19,6 +19,9 @@ export default function QuotePanel({ title, items, cta, href }: Props) {
       <a className="call-link" href={CONTACT.phoneHref}>
         Call {CONTACT.phoneDisplay}
       </a>
+      <a className="call-link" href={CONTACT.boqMailto}>
+        Email your BOQ or drawings
+      </a>
     </aside>
   );
 }

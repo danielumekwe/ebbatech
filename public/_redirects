@@ -17,6 +17,10 @@
 /rack-installation /rack-installation/ 301
 /about /about/ 301
 /projects /projects/ 301
+/contact /contact/ 301
+/projects/high-bay-warehouse-racking /projects/high-bay-warehouse-racking/ 301
+/projects/stockroom-steel-shelving /projects/stockroom-steel-shelving/ 301
+/projects/mobile-archive-shelving-installation /projects/mobile-archive-shelving-installation/ 301
 /locations/lagos /locations/lagos/ 301
 /locations/ogun /locations/ogun/ 301
 /locations/abuja /locations/abuja/ 301
@@ -39,5 +43,4 @@
 # Routes of the previous site.
 /services /#services 301
 /products /#catalogue 301
-/contact /#enquiry 301
 /clients / 301

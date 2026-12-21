@@ -26,7 +26,6 @@ const serverConfig: NextConfig = {
     return [
       { source: "/services", destination: "/#services", statusCode: 301 as const },
       { source: "/products", destination: "/#catalogue", statusCode: 301 as const },
-      { source: "/contact", destination: "/#enquiry", statusCode: 301 as const },
       { source: "/clients", destination: "/", statusCode: 301 as const },
     ];
   },

@@ -1,5 +1,6 @@
 import Header from "./header";
 import Footer from "./footer";
+import MobileActions from "./mobile-actions";
 
 export default function PageShell({ children, quoteHref }: { children: React.ReactNode; quoteHref?: string }) {
   return (
@@ -10,6 +11,7 @@ export default function PageShell({ children, quoteHref }: { children: React.Rea
       <Header quoteHref={quoteHref} />
       <main id="main">{children}</main>
       <Footer />
+      <MobileActions quoteHref={quoteHref} />
     </>
   );
 }
